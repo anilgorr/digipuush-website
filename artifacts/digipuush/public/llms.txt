@@ -30,7 +30,7 @@ Digipuush specializes in Answer Engine Optimization (AEO) and Generative Engine 
 - [B2B SaaS: 0 to 40+ AI citations in 5 months](https://digipuush.com/case-studies/b2b-saas-ai-citations): How a Bangalore B2B SaaS company reached 40+ AI citations and a 62% lift in organic signup traffic.
 - [E-commerce: 3x organic revenue in 8 months](https://digipuush.com/case-studies/ecommerce-seo-revenue): How a D2C brand tripled organic revenue through category architecture and product schema.
 - [B2B test automation SaaS: ChatGPT sent more visitors than Bing](https://digipuush.com/case-studies/test-automation-saas-chatgpt-referrals): How a test automation SaaS was named in ChatGPT answers and drew more new visitors from ChatGPT than from Bing and LinkedIn combined.
-- [Interior design SaaS: named in 33 AI answers across 4 platforms](https://digipuush.com/case-studies/interior-design-saas-ai-answers): How an interior design business software brand was named in ChatGPT, Gemini, AI Overviews and Perplexity answers after a four-month engagement.
+- [ZYGN: named in 33 AI answers across 4 platforms](https://digipuush.com/case-studies/zygn-interior-design-software-ai-answers): How interior design business software ZYGN was named in ChatGPT, Gemini, AI Overviews and Perplexity answers after a four-month engagement.
 - [Local services: cited in AI Overviews and ChatGPT](https://digipuush.com/case-studies/local-services-aeo): How a Bangalore local business became a cited source for "near me"-style queries.
 
 ## Blog guides
