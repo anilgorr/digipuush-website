@@ -7,7 +7,7 @@ import { FAQSection } from "@/components/FAQSection";
 import { JsonLd } from "@/components/JsonLd";
 import { MDXContent } from "@/components/MDXContent";
 import { ArticleTools, getArticleHeadings } from "@/components/ArticleTools";
-import { getBlogSlugs, getBlogContent, getAllBlogPosts } from "@/lib/content";
+import { getBlogSlugs, getBlogContent, getRelatedPosts } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import { withSocial } from "@/lib/metadata";
 
@@ -32,7 +32,9 @@ export async function generateMetadata({
   const data = getData(slug);
   if (!data) return {};
   return withSocial({
-    title: data.frontmatter.title,
+    title: data.frontmatter.metaTitle
+      ? { absolute: data.frontmatter.metaTitle }
+      : data.frontmatter.title,
     description: data.frontmatter.description,
     alternates: { canonical: `/blog/${slug}` },
     openGraph: {
@@ -105,18 +107,15 @@ export default async function BlogPostPage({
             Related reading
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
-            {getAllBlogPosts()
-              .filter((post) => post.slug !== slug)
-              .slice(0, 3)
-              .map((post) => (
-                <a
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="rounded-xl border border-line p-4 text-sm font-semibold text-navy transition hover:border-orange hover:text-orange-dark"
-                >
-                  {post.frontmatter.title}
-                </a>
-              ))}
+            {getRelatedPosts(frontmatter.related, { exclude: slug }).map((post) => (
+              <a
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="rounded-xl border border-line p-4 text-sm font-semibold text-navy transition hover:border-orange hover:text-orange-dark"
+              >
+                {post.frontmatter.title}
+              </a>
+            ))}
           </div>
         </nav>
         {frontmatter.faqs && <FAQSection faqs={frontmatter.faqs} />}

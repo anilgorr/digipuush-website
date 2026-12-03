@@ -10,7 +10,7 @@ import { MDXContent } from "@/components/MDXContent";
 import { PlatformCloud } from "@/components/PlatformCloud";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { LeadForm } from "@/components/LeadForm";
-import { getServiceSlugs, getServiceContent } from "@/lib/content";
+import { getServiceSlugs, getServiceContent, getRelatedPosts } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import { withSocial } from "@/lib/metadata";
 
@@ -37,7 +37,9 @@ export async function generateMetadata({
   const data = getData(slug);
   if (!data) return {};
   return withSocial({
-    title: data.frontmatter.title,
+    title: data.frontmatter.metaTitle
+      ? { absolute: data.frontmatter.metaTitle }
+      : data.frontmatter.title,
     description: data.frontmatter.description,
     alternates: { canonical: `/services/${slug}` },
   });
@@ -53,6 +55,9 @@ export default async function ServicePage({
   if (!data) notFound();
   const { frontmatter, content } = data;
   const heading = frontmatter.title.split("|")[0].trim();
+  const relatedPosts = frontmatter.related?.length
+    ? getRelatedPosts(frontmatter.related, { limit: frontmatter.related.length })
+    : [];
 
   const jsonLd = [
     {
@@ -89,6 +94,24 @@ export default async function ServicePage({
           <MDXContent source={content} />
         </div>
         <FAQSection faqs={frontmatter.faqs} />
+        {relatedPosts.length > 0 && (
+          <nav aria-label="Related guides" className="not-prose mt-12 border-t border-line pt-8">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-orange-dark">
+              Related guides
+            </p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-3">
+              {relatedPosts.map((post) => (
+                <a
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="rounded-xl border border-line p-4 text-sm font-semibold text-navy transition hover:border-orange hover:text-orange-dark"
+                >
+                  {post.frontmatter.title}
+                </a>
+              ))}
+            </div>
+          </nav>
+        )}
         <div className="mt-16">
           <AuthorBox />
         </div>

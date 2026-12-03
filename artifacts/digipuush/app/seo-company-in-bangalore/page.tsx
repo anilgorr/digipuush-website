@@ -54,7 +54,7 @@ export default function SeoBangalorePage() {
         ]}
       />
       <article className="mx-auto max-w-3xl px-6 py-16">
-        <LastUpdated date="2026-11-19" />
+        <LastUpdated date="2026-12-03" />
         <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
           SEO company in Bangalore for Google and AI search
         </h1>
@@ -78,7 +78,7 @@ export default function SeoBangalorePage() {
 
           <h2>What SEO services does Digipuush offer in Bangalore?</h2>
           <p>
-            We offer full-funnel SEO covering technical audits, on-page optimization, local SEO
+            We offer full-funnel <Link href="/services/seo">SEO services</Link> covering technical audits, on-page optimization, local SEO
             and Google Business Profile management, and backlink building — all built on the
             same foundation as our <Link href="/services/aeo-services">AEO</Link> and{" "}
             <Link href="/services/geo-services">GEO</Link> services, so your visibility extends
