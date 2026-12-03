@@ -9,7 +9,11 @@ export type Faq = {
 
 export type ServiceFrontmatter = {
   title: string;
+  /** Optional <title> override, rendered as-is with no "| Digipuush" suffix. */
+  metaTitle?: string;
   description: string;
+  /** Blog slugs shown as "Related guides" under the page. */
+  related?: string[];
   datePublished: string;
   dateModified: string;
   author: string;
@@ -18,7 +22,15 @@ export type ServiceFrontmatter = {
 
 export type BlogFrontmatter = {
   title: string;
+  /**
+   * Optional <title> override, rendered as-is with no "| Digipuush" suffix.
+   * Use it when the on-page headline is longer than the ~60 characters Google
+   * shows in a search result.
+   */
+  metaTitle?: string;
   description: string;
+  /** Blog slugs to show first under "Related reading". */
+  related?: string[];
   takeaways?: string;
   datePublished: string;
   dateModified: string;
@@ -83,6 +95,23 @@ export function getAllBlogPosts(): Array<{ slug: string; frontmatter: BlogFrontm
         new Date(b.frontmatter.datePublished).getTime() -
         new Date(a.frontmatter.datePublished).getTime(),
     );
+}
+
+/**
+ * Posts to link from the foot of a page: the hand-picked `related` slugs
+ * first, in the order given, then the newest posts to fill any gap. Unknown
+ * slugs are skipped so a typo in frontmatter cannot break the build.
+ */
+export function getRelatedPosts(
+  related: string[] | undefined,
+  { exclude, limit = 3 }: { exclude?: string; limit?: number } = {},
+): Array<{ slug: string; frontmatter: BlogFrontmatter }> {
+  const all = getAllBlogPosts().filter((post) => post.slug !== exclude);
+  const picked = (related ?? [])
+    .map((slug) => all.find((post) => post.slug === slug))
+    .filter((post): post is NonNullable<typeof post> => Boolean(post));
+  const rest = all.filter((post) => !picked.includes(post));
+  return [...picked, ...rest].slice(0, limit);
 }
 
 export function getCaseStudySlugs(): string[] {
