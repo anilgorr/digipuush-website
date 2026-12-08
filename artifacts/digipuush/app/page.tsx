@@ -174,19 +174,27 @@ export default function HomePage() {
               <span aria-hidden="true" className="pulse-soft h-2 w-2 rounded-full bg-sun" />
               AI-first digital marketing, built in Bangalore
             </p>
-            <h1 className="mt-7 font-display text-[clamp(2.6rem,5.8vw,5.1rem)] font-extrabold leading-[0.98] tracking-[-0.04em] lg:whitespace-nowrap">
-              <span className="block overflow-hidden pb-[0.1em]">
-                <span className="hero-line">Rank on Google.</span>
+            <h1 className="mt-7 font-display font-extrabold tracking-[-0.04em]">
+              <span className="block text-[clamp(2.4rem,4.4vw,4rem)] leading-[1.02]">
+                <span className="block overflow-hidden pb-[0.1em]">
+                  <span className="hero-line">Get ranked on</span>
+                </span>{" "}
+                <span className="block overflow-hidden pb-[0.1em]">
+                  <span className="hero-line lg:whitespace-nowrap" style={{ "--d": "120ms" } as CSSProperties}>
+                    ChatGPT <br className="sm:hidden" />
+                    in <span className="text-sun">90 days.</span>
+                  </span>
+                </span>
               </span>{" "}
-              <span className="relative block w-fit overflow-hidden pb-[0.22em] text-[#ffb08a]">
-                <span className="hero-line" style={{ "--d": "140ms" } as CSSProperties}>
-                  Get cited by AI.
+              <span className="relative mt-3 block w-fit overflow-hidden pb-[0.3em] text-[clamp(1.5rem,3vw,2.6rem)] leading-[1.1] tracking-[-0.03em] text-[#ffb08a]">
+                <span className="hero-line" style={{ "--d": "260ms" } as CSSProperties}>
+                  Or we work for free until you do.
                 </span>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 400 20"
                   preserveAspectRatio="none"
-                  className="absolute bottom-0 left-0 h-[0.2em] w-full"
+                  className="absolute bottom-0 left-0 h-[0.26em] w-full"
                 >
                   <path
                     className="hero-underline"
@@ -201,9 +209,9 @@ export default function HomePage() {
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85">
-              Your buyers ask ChatGPT, Perplexity, Gemini and Google AI Overviews who to hire.
-              Digipuush makes sure the answer names you — AEO, GEO and traditional SEO, run as
-              one strategy for Indian brands.
+              Rank on Google and get cited by AI. Your buyers ask ChatGPT, Perplexity, Gemini and
+              Google AI Overviews who to hire; Digipuush makes sure the answer names you, with
+              AEO, GEO and traditional SEO run as one strategy for Indian brands.
             </p>
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
