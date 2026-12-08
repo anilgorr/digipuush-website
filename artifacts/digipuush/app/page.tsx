@@ -590,8 +590,8 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
-        <FAQSection faqs={homeFaqs} />
+      <section className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
+        <FAQSection faqs={homeFaqs} layout="split" />
       </section>
 
       <CTABanner />
