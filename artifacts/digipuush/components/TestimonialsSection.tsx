@@ -12,12 +12,12 @@ export function TestimonialsSection({
 }) {
   return (
     <section className={className}>
-      <div className="mx-auto max-w-6xl px-6 py-20">
+      <div className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
         <div className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-orange-dark">
+          <p className="font-mono text-xs uppercase tracking-widest text-orange-dark">
             {eyebrow}
           </p>
-          <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
+          <h2 className="mt-4 font-display text-[clamp(2rem,4.6vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.03em] text-navy">
             {title}
           </h2>
         </div>

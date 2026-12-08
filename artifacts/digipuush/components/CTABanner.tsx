@@ -12,16 +12,16 @@ export function CTABanner({
   ctaHref?: string;
 }) {
   return (
-    <section className="bg-navy">
-      <div className="mx-auto max-w-6xl px-6 py-16 text-center">
-        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">{title}</h2>
-        <p className="mx-auto mt-3 max-w-xl text-slate-300 text-[15px]" style={{ color: "#a3adc2" }}>
-          {subtitle}
-        </p>
-        <div className="mt-8">
+    <section className="border-t border-white/15 bg-navy text-white">
+      <div className="mx-auto grid max-w-7xl items-end gap-10 px-6 py-20 sm:py-28 lg:grid-cols-12">
+        <h2 className="font-display text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[0.95] tracking-[-0.04em] lg:col-span-8">
+          {title}
+        </h2>
+        <div className="lg:col-span-4">
+          <p className="text-[17px] leading-relaxed text-white/75">{subtitle}</p>
           <Link
             href={ctaHref}
-            className="inline-flex items-center justify-center rounded-lg bg-orange px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-dark"
+            className="btn-shift mt-7 inline-flex items-center justify-center rounded-[4px] bg-flame px-7 py-4 text-sm font-bold text-ink"
           >
             {ctaLabel}
           </Link>

@@ -7,12 +7,15 @@
   --color-orange: #cf4014;
   --color-orange-dark: #b8390a;
   --color-orange-light: #ffb08a;
+  --color-flame: #ff6b35;
   --color-paper: #ffffff;
   --color-mist: #f6f7f9;
   --color-line: #e7e9ee;
   --color-slate: #5b6472;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-marquee: marquee var(--duration, 40s) linear infinite;
   --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
@@ -97,6 +100,113 @@
   }
 }
 
+/* ---- Redesign: "the page is the answer" motion system ---- */
+
+@keyframes line-up {
+  from {
+    transform: translate3d(0, 110%, 0);
+  }
+}
+
+@keyframes type-in {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.hero-line {
+  display: inline-block;
+  animation: line-up 900ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both;
+}
+
+.type-query {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+  width: 44ch;
+  max-width: 100%;
+  animation: type-in 2200ms steps(44) 700ms both;
+}
+
+.type-caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+.answer-step {
+  animation: fade-up 500ms ease-out var(--d, 0ms) both;
+}
+
+.svc-row {
+  background: linear-gradient(var(--color-navy), var(--color-navy)) no-repeat left bottom / 100% 0;
+  transition:
+    background-size 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 250ms ease-out,
+    padding 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.svc-row:hover,
+.svc-row:focus-visible {
+  background-size: 100% 100%;
+  color: white;
+}
+
+.btn-shift {
+  transition:
+    transform 200ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.btn-shift:hover {
+  transform: translate3d(-3px, -3px, 0);
+  box-shadow: 3px 3px 0 0 currentColor;
+}
+
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    transform-origin: left;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+
+  .step-line {
+    transform-origin: top;
+    animation: grow-y linear both;
+    animation-timeline: view();
+    animation-range: entry 20% cover 75%;
+  }
+}
+
 .hero-dashboard {
   animation: hero-dashboard-enter 500ms ease-out 100ms both;
 }
@@ -152,6 +262,20 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-line,
+  .type-query,
+  .type-caret,
+  .answer-step,
+  .scroll-progress,
+  .step-line {
+    animation: none !important;
+  }
+
+  .svc-row,
+  .btn-shift {
+    transition: none !important;
   }
 
   .animate-marquee,

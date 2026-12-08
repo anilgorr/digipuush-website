@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { Header } from "@/components/Header";
@@ -10,6 +10,19 @@ import { siteConfig } from "@/lib/site";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -119,7 +132,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   ];
 
   return (
-    <html lang="en-IN" className={inter.variable} data-scroll-behavior="smooth">
+    <html lang="en-IN" className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable}`} data-scroll-behavior="smooth">
       <body className="font-sans antialiased">
         <JsonLd data={jsonLd} />
         <Script id="openai-pixel" strategy="afterInteractive">
