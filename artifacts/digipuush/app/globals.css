@@ -8,6 +8,12 @@
   --color-orange-dark: #b8390a;
   --color-orange-light: #ffb08a;
   --color-flame: #ff6b35;
+  --color-cobalt: #1f3a93;
+  --color-cobalt-deep: #162a70;
+  --color-sky: #e9efff;
+  --color-peach: #fff0e8;
+  --color-sun: #ffc53d;
+  --color-butter: #fff5d6;
   --color-paper: #ffffff;
   --color-mist: #f6f7f9;
   --color-line: #e7e9ee;
@@ -15,7 +21,6 @@
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --animate-marquee: marquee var(--duration, 40s) linear infinite;
   --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
@@ -100,111 +105,65 @@
   }
 }
 
-/* ---- Redesign: "the page is the answer" motion system ---- */
+/* ---- Redesign motion system (CSS only; content always in the HTML) ---- */
 
-@keyframes line-up {
-  from {
-    transform: translate3d(0, 110%, 0);
-  }
-}
+@keyframes line-up { from { transform: translate3d(0, 110%, 0); } }
+@keyframes fade-up { from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.97); } }
+@keyframes clip-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes float-a { 50% { transform: translate3d(0, -10px, 0) rotate(-3deg); } }
+@keyframes float-b { 50% { transform: translate3d(0, 9px, 0) rotate(3deg); } }
+@keyframes float-card { 50% { transform: translate3d(0, -10px, 0) rotate(0.4deg); } }
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dots-life { 0%, 100% { opacity: 0; } 12%, 88% { opacity: 1; } }
+@keyframes dot-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
+@keyframes bar-loop { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes pulse-soft { 50% { opacity: 0.45; } }
+@keyframes wiggle { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
 
-@keyframes type-in {
-  from {
-    width: 0;
-  }
-}
+.hero-line { display: inline-block; animation: line-up 900ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
+.hero-underline { stroke-dasharray: 1; animation: draw 900ms ease-out 1100ms both; }
+.type-query { display: inline-block; animation: clip-type 1900ms steps(40) 700ms both; }
+.typing-dots { animation: dots-life 1100ms ease-in-out 2500ms both; }
+.typing-dots span { animation: dot-bounce 900ms ease-in-out infinite; }
+.typing-dots span:nth-child(2) { animation-delay: 120ms; }
+.typing-dots span:nth-child(3) { animation-delay: 240ms; }
+.answer-step { animation: fade-up 600ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
+.float-a { animation: float-a 6s ease-in-out infinite; }
+.float-b { animation: float-b 7s ease-in-out infinite; }
+.float-card { animation: float-card 8s ease-in-out infinite; }
+.spin-slow { animation: spin-slow 70s linear infinite; transform-origin: center; }
+.spin-orbit { animation: spin-slow 9s linear infinite; transform-origin: center; transform-box: view-box; }
+.bar-loop { transform-origin: bottom; transform-box: fill-box; animation: bar-loop 2.6s ease-in-out var(--d, 0ms) infinite; }
+.pulse-soft { animation: pulse-soft 2.2s ease-in-out var(--d, 0ms) infinite; }
+.wiggle { transform-origin: center; transform-box: fill-box; animation: wiggle 3s ease-in-out infinite; }
 
-@keyframes caret-blink {
-  50% {
-    opacity: 0;
-  }
-}
+.btn-pop { transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 250ms ease-out; }
+.btn-pop:hover { transform: translate3d(0, -3px, 0); box-shadow: 0 14px 30px -10px rgb(255 107 53 / 0.7); }
+.btn-pop .btn-arrow { transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.btn-pop:hover .btn-arrow { transform: translateX(4px); }
 
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-}
+.card-lift { transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 400ms ease-out; }
+.card-lift:hover { transform: translate3d(0, -10px, 0) rotate(-0.6deg); box-shadow: 0 34px 60px -30px rgb(31 58 147 / 0.45); }
+.card-lift .card-art { transition: transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.card-lift:hover .card-art { transform: scale(1.06) rotate(2deg); }
 
-@keyframes grow-x {
-  from {
-    transform: scaleX(0);
-  }
-}
+/* Draw-on-scroll strokes and the process line. Visible by default; only hidden
+   once the viewport observer has confirmed JS + motion are available. */
+.draw-path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.motion-ready [data-motion-section] .draw-path { stroke-dashoffset: 1; }
+.motion-ready [data-motion-section].is-motion-active .draw-path { stroke-dashoffset: 0; transition: stroke-dashoffset 1800ms cubic-bezier(0.3, 0.7, 0.2, 1) 200ms; }
+.ring-path { stroke-dasharray: 100; stroke-dashoffset: 22; }
+.motion-ready [data-motion-section] .ring-path { stroke-dashoffset: 100; }
+.motion-ready [data-motion-section].is-motion-active .ring-path { stroke-dashoffset: 22; transition: stroke-dashoffset 1600ms cubic-bezier(0.3, 0.7, 0.2, 1) 200ms; }
+.motion-ready [data-motion-section] .line-fill { transform: scaleX(0); }
+.motion-ready [data-motion-section].is-motion-active .line-fill { transform: scaleX(1); transition: transform 1600ms cubic-bezier(0.3, 0.7, 0.2, 1) 150ms; }
+.line-fill { transform-origin: left; }
 
-@keyframes grow-y {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-.hero-line {
-  display: inline-block;
-  animation: line-up 900ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both;
-}
-
-.type-query {
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  vertical-align: bottom;
-  width: 44ch;
-  max-width: 100%;
-  animation: type-in 2200ms steps(44) 700ms both;
-}
-
-.type-caret {
-  animation: caret-blink 1s steps(1) infinite;
-}
-
-.answer-step {
-  animation: fade-up 500ms ease-out var(--d, 0ms) both;
-}
-
-.svc-row {
-  background: linear-gradient(var(--color-navy), var(--color-navy)) no-repeat left bottom / 100% 0;
-  transition:
-    background-size 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 250ms ease-out,
-    padding 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.svc-row:hover,
-.svc-row:focus-visible {
-  background-size: 100% 100%;
-  color: white;
-}
-
-.btn-shift {
-  transition:
-    transform 200ms ease-out,
-    box-shadow 200ms ease-out;
-}
-
-.btn-shift:hover {
-  transform: translate3d(-3px, -3px, 0);
-  box-shadow: 3px 3px 0 0 currentColor;
-}
-
-.scroll-progress {
-  display: none;
-}
-
+.scroll-progress { display: none; }
 @supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    display: block;
-    transform-origin: left;
-    animation: grow-x linear both;
-    animation-timeline: scroll(root);
-  }
-
-  .step-line {
-    transform-origin: top;
-    animation: grow-y linear both;
-    animation-timeline: view();
-    animation-range: entry 20% cover 75%;
-  }
+  .scroll-progress { display: block; transform-origin: left; animation: grow-x linear both; animation-timeline: scroll(root); }
 }
 
 .hero-dashboard {
@@ -227,18 +186,22 @@
 
 .motion-ready [data-motion-section] .motion-item {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 44px, 0) scale(0.95);
 }
 
 .motion-ready [data-motion-section].is-motion-active .motion-item {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   transition:
-    opacity 420ms ease-out var(--motion-delay, 0ms),
-    transform 420ms ease-out var(--motion-delay, 0ms);
+    opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--motion-delay, 0ms),
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--motion-delay, 0ms);
 }
 
 @media (max-width: 640px) {
+  .spin-slow {
+    animation: none;
+  }
+
   .hero-aurora-primary {
     animation: none;
     filter: none;
@@ -264,17 +227,17 @@
     scroll-behavior: auto;
   }
 
-  .hero-line,
-  .type-query,
-  .type-caret,
-  .answer-step,
-  .scroll-progress,
-  .step-line {
+  .hero-line, .hero-underline, .type-query, .typing-dots, .typing-dots span, .answer-step,
+  .float-a, .float-b, .float-card, .spin-slow, .spin-orbit, .bar-loop, .pulse-soft, .wiggle,
+  .scroll-progress {
     animation: none !important;
   }
 
-  .svc-row,
-  .btn-shift {
+  .typing-dots {
+    display: none;
+  }
+
+  .btn-pop, .card-lift, .card-lift .card-art, .draw-path, .ring-path, .line-fill {
     transition: none !important;
   }
 

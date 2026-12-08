@@ -1,14 +1,16 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BadgeCheck, Bot, FileCode2, ScanSearch } from "lucide-react";
 import { CTABanner } from "@/components/CTABanner";
 import { FAQSection } from "@/components/FAQSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { Marquee } from "@/components/ui/Marquee";
 import { ViewportAnimations } from "@/components/ui/ViewportAnimations";
-import { AnswerWindow } from "@/components/home/AnswerWindow";
+import { CountUp } from "@/components/home/CountUp";
+import { HeroChat } from "@/components/home/HeroChat";
 import { PromptTicker } from "@/components/home/PromptTicker";
+import { ServiceArt } from "@/components/home/ServiceArt";
 import { siteConfig } from "@/lib/site";
 import { platforms, statCounters } from "@/lib/social";
 import { getServiceSlugs, getServiceContent } from "@/lib/content";
@@ -54,22 +56,22 @@ const homeFaqs = [
 
 const process = [
   {
-    step: "01",
+    step: "1",
     title: "Audit your AI visibility",
     body: "We map exactly where you show up — and where you're invisible — across Google, ChatGPT, Perplexity, Gemini, and AI Overviews.",
   },
   {
-    step: "02",
+    step: "2",
     title: "Restructure for extraction",
     body: "We rewrite content into clear, quotable answers and add machine-readable schema so AI systems trust and cite you by name.",
   },
   {
-    step: "03",
+    step: "3",
     title: "Build authority & rankings",
     body: "Technical SEO, on-page optimization, and citation-worthy content that ranks on Google and earns mentions in AI answers.",
   },
   {
-    step: "04",
+    step: "4",
     title: "Monitor & report",
     body: "We track your citations and rankings month over month, so you can see AI visibility grow — not just guess at it.",
   },
@@ -77,24 +79,32 @@ const process = [
 
 const whyNow = [
   {
+    Icon: Bot,
+    tone: "bg-sky",
     title: "AI Overviews answer before the scroll",
     body: "Google AI Overviews increasingly answer queries directly, above the organic results — so ranking #1 no longer guarantees you're seen.",
     href: "/aeo-vs-seo",
     cta: "AEO vs SEO",
   },
   {
+    Icon: ScanSearch,
+    tone: "bg-peach",
     title: "Research starts in AI chat",
     body: "A growing share of B2B and high-consideration research now begins inside ChatGPT and Perplexity, not a search bar.",
     href: "/geo-vs-seo",
     cta: "Compare GEO vs SEO",
   },
   {
+    Icon: BadgeCheck,
+    tone: "bg-butter",
     title: "Citation beats ranking",
     body: "Being quoted as the source inside an AI answer carries more trust than a page-two Google ranking ever will.",
     href: "/services/aeo-services",
     cta: "AEO services",
   },
   {
+    Icon: FileCode2,
+    tone: "bg-sky",
     title: "Schema makes you machine-readable",
     body: "Structured data and clear, quotable answers are what let AI systems extract and attribute your content accurately, by name.",
     href: "/services/ai-seo",
@@ -108,30 +118,29 @@ const caseMetrics = [
   { value: "5 mo", label: "To first-page AI visibility" },
 ];
 
-const stagger = (index: number, step = 80) =>
+const serviceTones: Record<string, string> = {
+  "aeo-services": "bg-cobalt",
+  "geo-services": "bg-flame",
+  "ai-seo": "bg-sun",
+  seo: "bg-navy",
+};
+
+const stagger = (index: number, step = 110) =>
   ({ "--motion-delay": `${index * step}ms` }) as CSSProperties;
 
-function SourceLabel({
-  n,
-  children,
-  dark = false,
-}: {
-  n?: number;
-  children: React.ReactNode;
-  dark?: boolean;
-}) {
+function Eyebrow({ children, light = false }: { children: React.ReactNode; light?: boolean }) {
   return (
     <p
-      className={`font-mono text-xs uppercase tracking-widest ${dark ? "text-flame" : "text-orange-dark"}`}
+      className={`flex items-center gap-3 text-sm font-bold ${light ? "text-white" : "text-orange-dark"}`}
     >
-      {n ? <span aria-hidden="true">[{n}] </span> : null}
+      <span aria-hidden="true" className="h-1 w-8 rounded-full bg-flame" />
       {children}
     </p>
   );
 }
 
 const h2Class =
-  "font-display text-[clamp(2rem,4.6vw,3.75rem)] font-bold leading-[1.02] tracking-[-0.03em]";
+  "font-display text-[clamp(2rem,4.4vw,3.5rem)] font-bold leading-[1.04] tracking-[-0.03em]";
 
 export default function HomePage() {
   const slugs = getServiceSlugs();
@@ -143,27 +152,55 @@ export default function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-navy text-white">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 mx-auto max-w-7xl bg-[linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:16.666%_100%]"
-        />
-        <div className="relative mx-auto grid max-w-7xl items-end gap-12 px-6 pb-16 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-8 lg:pb-24">
+      <section className="relative overflow-hidden bg-cobalt text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="animate-aurora absolute -right-40 -top-56 h-[38rem] w-[38rem] rounded-full bg-flame opacity-50 blur-[110px]" />
+          <div className="animate-aurora absolute -bottom-64 -left-40 h-[36rem] w-[36rem] rounded-full bg-[#5c8dff] opacity-60 blur-[110px] [animation-delay:-9s]" />
+          <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.16)_1px,transparent_1px)] bg-[size:26px_26px] [mask-image:radial-gradient(ellipse_at_30%_30%,black,transparent_70%)]" />
+          <svg
+            viewBox="0 0 800 800"
+            className="spin-slow absolute -right-64 top-1/2 hidden h-[56rem] w-[56rem] -translate-y-1/2 lg:block"
+          >
+            <circle cx="400" cy="400" r="390" fill="none" stroke="#fff" strokeOpacity="0.18" strokeWidth="1.5" strokeDasharray="3 14" />
+            <circle cx="400" cy="400" r="300" fill="none" stroke="#fff" strokeOpacity="0.14" strokeWidth="1.5" strokeDasharray="40 22" />
+            <circle cx="400" cy="10" r="9" fill="#ffc53d" />
+            <circle cx="140" cy="550" r="7" fill="#fff" />
+          </svg>
+        </div>
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 pb-28 pt-16 sm:pt-24 lg:grid-cols-12 lg:gap-10 lg:pb-36">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-widest text-flame">
+            <p className="inline-flex items-center gap-2.5 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur">
+              <span aria-hidden="true" className="pulse-soft h-2 w-2 rounded-full bg-sun" />
               AI-first digital marketing, built in Bangalore
             </p>
-            <h1 className="mt-6 font-display text-[clamp(2.5rem,6vw,5.25rem)] font-extrabold leading-[0.95] tracking-[-0.045em] lg:whitespace-nowrap">
-              <span className="block overflow-hidden pb-[0.08em]">
+            <h1 className="mt-7 font-display text-[clamp(2.6rem,5.8vw,5.1rem)] font-extrabold leading-[0.98] tracking-[-0.04em] lg:whitespace-nowrap">
+              <span className="block overflow-hidden pb-[0.1em]">
                 <span className="hero-line">Rank on Google.</span>
               </span>{" "}
-              <span className="block overflow-hidden pb-[0.08em] text-flame">
+              <span className="relative block w-fit overflow-hidden pb-[0.22em] text-[#ffb08a]">
                 <span className="hero-line" style={{ "--d": "140ms" } as CSSProperties}>
                   Get cited by AI.
                 </span>
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 400 20"
+                  preserveAspectRatio="none"
+                  className="absolute bottom-0 left-0 h-[0.2em] w-full"
+                >
+                  <path
+                    className="hero-underline"
+                    pathLength={1}
+                    d="M4 13c60-9 120-11 180-7s130 9 212-3"
+                    fill="none"
+                    stroke="#ffc53d"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </span>
             </h1>
-            <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/75">
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85">
               Your buyers ask ChatGPT, Perplexity, Gemini and Google AI Overviews who to hire.
               Digipuush makes sure the answer names you — AEO, GEO and traditional SEO, run as
               one strategy for Indian brands.
@@ -171,76 +208,77 @@ export default function HomePage() {
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="btn-shift inline-flex items-center gap-2 rounded-[4px] bg-flame px-7 py-4 text-sm font-bold text-ink"
+                className="btn-pop inline-flex items-center gap-3 rounded-full bg-flame py-2.5 pl-7 pr-2.5 text-[15px] font-bold text-ink"
               >
                 Get a Free AI Visibility Audit
-                <ArrowRight className="h-4 w-4" />
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-white">
+                  <ArrowRight className="btn-arrow h-4 w-4" />
+                </span>
               </Link>
               <Link
                 href="/services"
-                className="btn-shift inline-flex items-center gap-2 rounded-[4px] border border-white/30 px-7 py-4 text-sm font-bold text-white"
+                className="inline-flex items-center rounded-full border-2 border-white/40 px-7 py-3 text-[15px] font-bold text-white transition hover:border-white hover:bg-white hover:text-cobalt"
               >
                 Explore services
               </Link>
             </div>
-            <p className="mt-8 text-sm text-white/60">
+            <p className="mt-8 text-sm font-medium text-white/75">
               Trusted by B2B, SaaS &amp; e-commerce brands across India
             </p>
           </div>
 
           <div className="lg:col-span-5">
-            <AnswerWindow />
-          </div>
-        </div>
-
-        {/* Answer engines */}
-        <div className="relative border-t border-white/15">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5 sm:flex-row sm:items-center sm:gap-8">
-            <p className="shrink-0 font-mono text-[11px] uppercase tracking-widest text-white/60">
-              Optimizing your brand for every answer engine
-            </p>
-            <Marquee pauseOnHover className="min-w-0 flex-1 p-0 [--duration:36s] [--gap:2.5rem]">
-              {platforms.map((name) => (
-                <span
-                  key={name}
-                  className="whitespace-nowrap font-display text-lg font-semibold text-white/80"
-                >
-                  {name}
-                </span>
-              ))}
-            </Marquee>
+            <HeroChat />
           </div>
         </div>
       </section>
 
-      {/* Stats ledger */}
-      <section className="border-b border-navy/15" data-motion-section>
-        <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
+      {/* Stats: white card overlapping the hero */}
+      <section className="relative z-10 -mt-16 px-6" data-motion-section>
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-10 rounded-[2.5rem] bg-white px-6 py-10 shadow-[0_40px_80px_-40px_rgba(31,58,147,0.55)] sm:px-10 sm:py-12 lg:grid-cols-4">
           {statCounters.map((s, i) => (
-            <div
-              key={s.label}
-              className={`motion-item border-navy/15 px-6 py-10 sm:py-14 ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
-              style={stagger(i)}
-            >
-              <div className="font-display text-[clamp(3rem,7vw,5.5rem)] font-extrabold leading-none tracking-[-0.04em] text-navy tabular-nums">
+            <div key={s.label} className="motion-item px-2 sm:px-4" style={stagger(i)}>
+              <div className="font-display text-[clamp(2.75rem,6vw,4.75rem)] font-extrabold leading-none tracking-[-0.04em] text-cobalt">
                 {s.prefix}
-                {s.value}
-                <span className="text-orange">{s.suffix}</span>
+                <CountUp value={s.value} />
+                <span className="text-flame">{s.suffix}</span>
               </div>
-              <p className="mt-3 max-w-[14rem] text-sm leading-relaxed text-slate">{s.label}</p>
+              <p className="mt-3 max-w-[13rem] text-sm leading-relaxed text-slate">{s.label}</p>
             </div>
           ))}
         </div>
       </section>
 
+      {/* Answer engines */}
+      <section className="pt-14">
+        <p className="px-6 text-center text-sm font-semibold text-slate">
+          Optimizing your brand for every answer engine
+        </p>
+        <Marquee pauseOnHover className="mt-5 [--duration:34s] [--gap:3rem]">
+          {platforms.map((name) => (
+            <span
+              key={name}
+              className="whitespace-nowrap font-display text-2xl font-bold tracking-[-0.02em] text-navy/45 transition hover:text-cobalt sm:text-3xl"
+            >
+              {name}
+            </span>
+          ))}
+        </Marquee>
+      </section>
+
       {/* Buyer prompts */}
-      <section className="pt-20 sm:pt-28" data-motion-section>
-        <div className="mx-auto max-w-7xl px-6">
-          <SourceLabel>What your buyers type</SourceLabel>
-          <h2 className={`motion-item mt-4 max-w-4xl text-navy ${h2Class}`}>
-            They stopped searching. They started asking.
+      <section className="mt-20 overflow-hidden bg-sky py-20 sm:mt-24 sm:py-28" data-motion-section>
+        <div className="mx-auto max-w-7xl px-6 text-center">
+          <div className="flex justify-center">
+            <Eyebrow>What your buyers type</Eyebrow>
+          </div>
+          <h2 className={`motion-item mx-auto mt-5 max-w-3xl text-navy ${h2Class}`}>
+            They stopped searching. <span className="text-cobalt">They started asking.</span>
           </h2>
-          <p className="motion-item mt-5 max-w-xl text-[17px] leading-relaxed text-slate" style={stagger(1)}>
+          <p
+            className="motion-item mx-auto mt-5 max-w-xl text-[17px] leading-relaxed text-slate"
+            style={stagger(1)}
+          >
             Example prompts from the kinds of categories we work in. When an AI answers one of
             these without naming you, a competitor gets the enquiry.
           </p>
@@ -251,105 +289,113 @@ export default function HomePage() {
       </section>
 
       {/* Services */}
-      <section id="services" className="scroll-mt-24 pt-20 sm:pt-28" data-motion-section>
+      <section id="services" className="scroll-mt-24 py-20 sm:py-28" data-motion-section>
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <SourceLabel n={1}>Core services</SourceLabel>
-              <h2 className={`mt-4 max-w-3xl text-navy ${h2Class}`}>
-                Found by people. Quoted by AI.
+              <Eyebrow>Core services</Eyebrow>
+              <h2 className={`mt-5 text-navy lg:whitespace-nowrap ${h2Class}`}>
+                Found by people. <span className="text-cobalt">Quoted by AI.</span>
               </h2>
             </div>
             <Link
               href="/services"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-orange-dark hover:underline"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border-2 border-navy/15 px-5 py-2.5 text-sm font-bold text-navy transition hover:border-cobalt hover:text-cobalt"
             >
               View all services
               <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
-        </div>
-        <div className="mt-12 border-y border-navy/15">
-          {services.map(({ slug, frontmatter }, i) => (
-            <Link
-              key={slug}
-              href={`/services/${slug}`}
-              className={`svc-row group block text-navy ${i > 0 ? "border-t border-navy/15" : ""}`}
-            >
-              <div
-                className="motion-item mx-auto grid max-w-7xl items-baseline gap-x-8 gap-y-3 px-6 py-8 sm:py-10 lg:grid-cols-12"
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map(({ slug, frontmatter }, i) => (
+              <Link
+                key={slug}
+                href={`/services/${slug}`}
+                className="motion-item card-lift group flex flex-col rounded-[2rem] border border-navy/10 bg-white p-3"
                 style={stagger(i)}
               >
-                <span className="font-mono text-xs text-orange-dark group-hover:text-flame lg:col-span-1">
-                  0{i + 1}
-                </span>
-                <h3 className="font-display text-2xl font-bold tracking-[-0.02em] sm:text-4xl lg:col-span-5">
-                  {frontmatter.title.split("|")[0].trim()}
-                </h3>
-                <p className="text-[15px] leading-relaxed text-slate transition-colors group-hover:text-white/75 lg:col-span-5">
-                  {frontmatter.description}
-                </p>
-                <ArrowUpRight
-                  aria-hidden="true"
-                  className="hidden h-7 w-7 justify-self-end transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 lg:col-span-1 lg:block"
-                />
-              </div>
-            </Link>
-          ))}
+                <div
+                  className={`overflow-hidden rounded-[1.5rem] ${serviceTones[slug] ?? "bg-cobalt"}`}
+                >
+                  <div className="card-art aspect-[5/3] p-4">
+                    <ServiceArt slug={slug} />
+                  </div>
+                </div>
+                <div className="flex flex-1 flex-col px-3 pb-3 pt-5">
+                  <h3 className="font-display text-xl font-bold tracking-[-0.01em] text-navy">
+                    {frontmatter.title.split("|")[0].trim()}
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate">
+                    {frontmatter.description}
+                  </p>
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-orange-dark">
+                    Learn more
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Process */}
-      <section className="mt-20 bg-mist sm:mt-28" data-motion-section>
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:py-28 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <SourceLabel>How we work</SourceLabel>
-              <h2 className={`mt-4 text-navy ${h2Class}`}>Four steps. No guesswork.</h2>
-              <p className="mt-5 max-w-sm text-[17px] leading-relaxed text-slate">
-                A repeatable system for getting you cited.
-              </p>
+      <section className="bg-peach py-20 sm:py-28" data-motion-section>
+        <div className="mx-auto max-w-7xl px-6">
+          <Eyebrow>How we work</Eyebrow>
+          <h2 className={`mt-5 text-navy ${h2Class}`}>
+            Four steps. <span className="text-orange">No guesswork.</span>
+          </h2>
+          <p className="mt-4 max-w-md text-[17px] leading-relaxed text-slate">
+            A repeatable system for getting you cited.
+          </p>
+          <div className="relative mt-14">
+            <div
+              aria-hidden="true"
+              className="absolute left-7 right-[calc(25%-3.25rem)] top-7 hidden h-1 rounded-full bg-white lg:block"
+            >
+              <div className="line-fill h-full w-full rounded-full bg-flame" />
             </div>
+            <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              {process.map((p, i) => (
+                <li key={p.step} className="motion-item" style={stagger(i, 220)}>
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-flame font-display text-2xl font-extrabold text-ink shadow-[0_12px_24px_-10px_rgba(255,107,53,0.9)] ring-8 ring-peach">
+                    {p.step}
+                  </span>
+                  <h3 className="mt-6 font-display text-xl font-bold tracking-[-0.01em] text-navy sm:text-2xl">
+                    {p.title}
+                  </h3>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate">{p.body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <ol className="relative lg:col-span-7">
-            <div aria-hidden="true" className="absolute bottom-2 left-0 top-2 w-px bg-navy/15">
-              <div className="step-line h-full w-full bg-orange" />
-            </div>
-            {process.map((p, i) => (
-              <li
-                key={p.step}
-                className={`motion-item relative pl-8 sm:pl-12 ${i > 0 ? "mt-12" : ""}`}
-                style={stagger(i)}
-              >
-                <span className="font-mono text-xs text-orange-dark">{p.step}</span>
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-navy sm:text-3xl">
-                  {p.title}
-                </h3>
-                <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-slate">{p.body}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
       {/* Why AI visibility matters */}
       <section className="py-20 sm:py-28" data-motion-section>
         <div className="mx-auto max-w-7xl px-6">
-          <SourceLabel>Why AI visibility matters now</SourceLabel>
-          <h2 className={`mt-4 max-w-3xl text-navy ${h2Class}`}>
-            Search moved. Most brands haven&rsquo;t caught up.
+          <Eyebrow>Why AI visibility matters now</Eyebrow>
+          <h2 className={`mt-5 max-w-3xl text-navy ${h2Class}`}>
+            Search moved. <span className="text-cobalt">Most brands haven&rsquo;t caught up.</span>
           </h2>
-          <div className="mt-12 grid border-l border-t border-navy/15 sm:grid-cols-2">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
             {whyNow.map((w, i) => (
               <div
                 key={w.title}
-                className="motion-item flex flex-col border-b border-r border-navy/15 p-7 sm:p-10"
+                className={`motion-item card-lift flex flex-col rounded-[2rem] p-8 sm:p-10 ${w.tone}`}
                 style={stagger(i)}
               >
-                <h3 className="font-display text-xl font-bold tracking-[-0.01em] text-navy sm:text-2xl">
+                <span className="card-art flex h-14 w-14 items-center justify-center rounded-full bg-white text-cobalt shadow-md">
+                  <w.Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-6 font-display text-2xl font-bold tracking-[-0.02em] text-navy">
                   {w.title}
                 </h3>
-                <p className="mt-3 max-w-md flex-1 text-[15px] leading-relaxed text-slate">{w.body}</p>
+                <p className="mt-3 max-w-md flex-1 text-[15px] leading-relaxed text-navy/75">
+                  {w.body}
+                </p>
                 <Link
                   href={w.href}
                   className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-orange-dark hover:underline"
@@ -364,52 +410,93 @@ export default function HomePage() {
       </section>
 
       {/* Case study */}
-      <section id="proof" className="scroll-mt-24 bg-navy text-white" data-motion-section>
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-20 sm:py-28 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <SourceLabel n={3} dark>
-              Case study &middot; B2B SaaS, Bangalore
-            </SourceLabel>
-            <h2 className={`mt-4 ${h2Class}`}>From zero to 40+ AI citations in 5 months</h2>
-            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/75">
-              A project management SaaS had strong Google rankings but was invisible in ChatGPT
-              and Perplexity answers. We restructured their comparison and feature pages, added
-              FAQ schema, and built citation-worthy content around buyer questions.
-            </p>
-            <Link
-              href="/case-studies"
-              className="mt-8 inline-flex items-center gap-1.5 text-sm font-bold text-flame hover:underline"
-            >
-              Read the case studies
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-          </div>
-          <dl className="lg:col-span-5">
-            {caseMetrics.map((m, i) => (
-              <div
-                key={m.label}
-                className="motion-item flex items-baseline justify-between gap-6 border-t border-white/20 py-5 last:border-b"
-                style={stagger(i)}
+      <section id="proof" className="scroll-mt-24 px-4 sm:px-6" data-motion-section>
+        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-cobalt text-white">
+          <div
+            aria-hidden="true"
+            className="animate-aurora pointer-events-none absolute -right-32 -top-40 h-[30rem] w-[30rem] rounded-full bg-[#5c8dff] opacity-60 blur-[100px]"
+          />
+          <div className="relative grid gap-12 p-8 sm:p-14 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6">
+              <Eyebrow light>Case study &middot; B2B SaaS, Bangalore</Eyebrow>
+              <h2 className={`mt-5 ${h2Class}`}>From zero to 40+ AI citations in 5 months</h2>
+              <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/85">
+                A project management SaaS had strong Google rankings but was invisible in ChatGPT
+                and Perplexity answers. We restructured their comparison and feature pages, added
+                FAQ schema, and built citation-worthy content around buyer questions.
+              </p>
+              <Link
+                href="/case-studies"
+                className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-cobalt transition hover:bg-sun hover:text-ink"
               >
-                <dt className="max-w-[12rem] text-sm leading-relaxed text-white/70">{m.label}</dt>
-                <dd className="font-display text-5xl font-extrabold tracking-[-0.04em] text-flame sm:text-6xl">
-                  {m.value}
-                </dd>
+                Read the case studies
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="lg:col-span-6">
+              <div className="rounded-[2rem] bg-white p-6 text-navy shadow-2xl sm:p-8">
+                <div className="flex items-center justify-between text-xs font-semibold text-slate">
+                  <span>AI citations, month 0 to month 5</span>
+                  <span>Illustrative trend</span>
+                </div>
+                <svg viewBox="0 0 400 150" className="mt-3 w-full" aria-hidden="true">
+                  <g stroke="#e7e9ee" strokeWidth="1">
+                    <path d="M0 149h400M0 100h400M0 50h400" />
+                  </g>
+                  <path
+                    className="draw-path"
+                    pathLength={1}
+                    d="M6 142C70 140 100 128 150 112s80-30 120-58 70-38 124-46"
+                    fill="none"
+                    stroke="#ff6b35"
+                    strokeWidth="6"
+                    strokeLinecap="round"
+                  />
+                  <circle className="pulse-soft" cx="394" cy="8" r="7" fill="#1f3a93" />
+                </svg>
+                <dl className="mt-5 grid grid-cols-3 gap-4 border-t border-line pt-6">
+                  {caseMetrics.map((m, i) => (
+                    <div key={m.label} className="motion-item" style={stagger(i, 160)}>
+                      <dd className="font-display text-3xl font-extrabold tracking-[-0.03em] text-cobalt sm:text-5xl">
+                        {m.value}
+                      </dd>
+                      <dt className="mt-2 text-xs leading-relaxed text-slate sm:text-sm">
+                        {m.label}
+                      </dt>
+                    </div>
+                  ))}
+                </dl>
               </div>
-            ))}
-          </dl>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Research */}
-      <section className="bg-flame text-ink" data-motion-section>
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-16 sm:py-20 lg:grid-cols-12">
-          <div className="motion-item font-display text-[clamp(5rem,14vw,11rem)] font-extrabold leading-[0.85] tracking-[-0.05em] lg:col-span-5">
-            78%
+      <section className="px-4 pt-6 sm:px-6" data-motion-section>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 rounded-[2.5rem] bg-flame p-8 text-ink sm:p-14 lg:grid-cols-12">
+          <div className="motion-item relative mx-auto h-56 w-56 lg:col-span-4 sm:h-64 sm:w-64">
+            <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#0a0e1a" strokeOpacity="0.15" strokeWidth="14" />
+              <circle
+                className="ring-path"
+                pathLength={100}
+                cx="60"
+                cy="60"
+                r="50"
+                fill="none"
+                stroke="#0a0e1a"
+                strokeWidth="14"
+                strokeLinecap="round"
+              />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center font-display text-6xl font-extrabold tracking-[-0.04em]">
+              78%
+            </div>
           </div>
-          <div className="motion-item lg:col-span-7" style={stagger(1)}>
-            <p className="font-mono text-xs uppercase tracking-widest">Original research</p>
-            <h2 className="mt-3 font-display text-2xl font-bold tracking-[-0.02em] sm:text-4xl">
+          <div className="motion-item lg:col-span-8" style={stagger(1)}>
+            <p className="text-sm font-bold">Original research</p>
+            <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
               New: Digipuush AI Search Readiness Benchmark 2026
             </h2>
             <p className="mt-4 max-w-2xl text-[17px] leading-relaxed">
@@ -418,7 +505,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/research/ai-search-readiness-benchmark-2026"
-              className="mt-6 inline-flex items-center gap-2 border-b-2 border-ink pb-1 text-sm font-bold"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition hover:bg-cobalt"
             >
               Explore the Research
               <ArrowRight className="h-4 w-4" />
@@ -431,38 +518,42 @@ export default function HomePage() {
       <TestimonialsSection />
 
       {/* Pricing */}
-      <section id="pricing" className="scroll-mt-24 border-t border-navy/15 bg-mist" data-motion-section>
+      <section id="pricing" className="scroll-mt-24 bg-sky" data-motion-section>
         <div className="mx-auto max-w-7xl px-6 py-20 sm:py-28">
-          <SourceLabel n={2}>Pricing</SourceLabel>
-          <h2 className={`mt-4 max-w-3xl text-navy ${h2Class}`}>
-            Two packages. Prices on the page.
-          </h2>
-          <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-slate">
-            Simple, transparent monthly packages. Not sure what AEO should cost? Our guide to{" "}
-            <Link
-              href="/blog/aeo-services-cost-india"
-              className="font-semibold text-orange-dark hover:underline"
-            >
-              AEO services cost in India
-            </Link>{" "}
-            breaks down typical agency pricing tiers so you can judge these packages against the
-            market.
-          </p>
-          <div className="mt-12 grid border border-navy/15 sm:grid-cols-2">
+          <div className="text-center">
+            <div className="flex justify-center">
+              <Eyebrow>Pricing</Eyebrow>
+            </div>
+            <h2 className={`mx-auto mt-5 max-w-4xl text-navy ${h2Class}`}>
+              Two packages. <span className="text-cobalt">Prices on the page.</span>
+            </h2>
+            <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-slate">
+              Simple, transparent monthly packages. Not sure what AEO should cost? Our guide to{" "}
+              <Link
+                href="/blog/aeo-services-cost-india"
+                className="font-semibold text-orange-dark hover:underline"
+              >
+                AEO services cost in India
+              </Link>{" "}
+              breaks down typical agency pricing tiers so you can judge these packages against
+              the market.
+            </p>
+          </div>
+          <div className="mx-auto mt-12 grid max-w-5xl gap-6 sm:grid-cols-2">
             {[siteConfig.pricing.aeoGeo, siteConfig.pricing.seoAeoGeo].map((plan, i) => {
               const highlighted = "highlighted" in plan && plan.highlighted;
               return (
                 <div
                   key={plan.name}
-                  className={`motion-item flex flex-col p-8 sm:p-12 ${
-                    highlighted ? "bg-navy text-white" : "bg-white text-navy"
+                  className={`motion-item card-lift flex flex-col rounded-[2.5rem] p-8 sm:p-11 ${
+                    highlighted ? "bg-cobalt text-white" : "bg-white text-navy"
                   }`}
-                  style={stagger(i, 120)}
+                  style={stagger(i, 160)}
                 >
                   <div className="flex items-center justify-between gap-4">
                     <h3 className="font-display text-xl font-bold">{plan.name}</h3>
                     {highlighted && (
-                      <span className="bg-flame px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-ink">
+                      <span className="rounded-full bg-sun px-3.5 py-1.5 text-xs font-bold text-ink">
                         Most popular
                       </span>
                     )}
@@ -471,19 +562,21 @@ export default function HomePage() {
                     <span className="font-display text-6xl font-extrabold tracking-[-0.04em] sm:text-7xl">
                       {plan.price}
                     </span>
-                    <span className={highlighted ? "text-white/70" : "text-slate"}>
+                    <span className={highlighted ? "text-white/80" : "text-slate"}>
                       {plan.period}
                     </span>
                   </div>
                   <p
-                    className={`mt-5 max-w-md flex-1 text-[15px] leading-relaxed ${highlighted ? "text-white/75" : "text-slate"}`}
+                    className={`mt-5 flex-1 text-[15px] leading-relaxed ${highlighted ? "text-white/85" : "text-slate"}`}
                   >
                     {plan.description}
                   </p>
                   <Link
                     href="/pricing"
-                    className={`btn-shift mt-8 inline-flex items-center justify-center gap-2 rounded-[4px] px-6 py-4 text-sm font-bold ${
-                      highlighted ? "bg-flame text-ink" : "border border-navy text-navy"
+                    className={`mt-8 inline-flex items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-bold transition ${
+                      highlighted
+                        ? "bg-flame text-ink hover:bg-white"
+                        : "bg-navy text-white hover:bg-cobalt"
                     }`}
                   >
                     See what&rsquo;s included

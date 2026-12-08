@@ -5,7 +5,7 @@ import { siteConfig } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-flame bg-navy text-white">
+    <footer className="bg-cobalt-deep text-white">
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2 sm:col-span-1">
@@ -16,21 +16,21 @@ export function Footer() {
               height={867}
               className="h-10 w-auto"
             />
-            <p className="mt-3 max-w-xs text-sm" style={{ color: "#a3adc2" }}>
+            <p className="mt-3 max-w-xs text-sm" style={{ color: "#c9d3f2" }}>
               The AI-first digital marketing agency helping Indian brands get found on Google
               and cited by AI.
             </p>
-            <p className="mt-4 text-xs" style={{ color: "#98a2b8" }}>
+            <p className="mt-4 text-xs" style={{ color: "#b4c0e6" }}>
               Digipuush is a brand of eCom Mantraa
             </p>
           </div>
 
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-widest text-flame">Services</h3>
+            <h3 className="text-sm font-bold text-white">Services</h3>
             <ul className="mt-4 space-y-2.5">
               {siteConfig.footerServiceLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-flame" style={{ color: "#a3adc2" }}>
+                  <Link href={link.href} className="text-sm hover:text-sun" style={{ color: "#c9d3f2" }}>
                     {link.label}
                   </Link>
                 </li>
@@ -39,7 +39,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-widest text-flame">Company</h3>
+            <h3 className="text-sm font-bold text-white">Company</h3>
             <ul className="mt-4 space-y-2.5">
               {[
                 { label: "About", href: "/about" },
@@ -50,17 +50,17 @@ export function Footer() {
                 { label: "Contact", href: "/contact" },
               ].map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-flame" style={{ color: "#a3adc2" }}>
+                  <Link href={link.href} className="text-sm hover:text-sun" style={{ color: "#c9d3f2" }}>
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <h3 className="mt-8 font-mono text-xs uppercase tracking-widest text-flame">Local Pages</h3>
+            <h3 className="mt-8 text-sm font-bold text-white">Local Pages</h3>
             <ul className="mt-4 space-y-2.5">
               {siteConfig.footerLocationLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-sm hover:text-flame" style={{ color: "#a3adc2" }}>
+                  <Link href={link.href} className="text-sm hover:text-sun" style={{ color: "#c9d3f2" }}>
                     {link.label}
                   </Link>
                 </li>
@@ -69,22 +69,22 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs uppercase tracking-widest text-flame">Get in touch</h3>
-            <ul className="mt-4 space-y-3 text-sm" style={{ color: "#a3adc2" }}>
+            <h3 className="text-sm font-bold text-white">Get in touch</h3>
+            <ul className="mt-4 space-y-3 text-sm" style={{ color: "#c9d3f2" }}>
               <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-flame" />
-                <a href={siteConfig.contact.phoneHref} className="hover:text-flame">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-sun" />
+                <a href={siteConfig.contact.phoneHref} className="hover:text-sun">
                   {siteConfig.contact.phone}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-flame" />
-                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-flame break-all">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-sun" />
+                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-sun break-all">
                   {siteConfig.contact.email}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-flame" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun" />
                 <span>{siteConfig.contact.address.full}</span>
               </li>
             </ul>
@@ -94,7 +94,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="text-white/70 transition hover:text-flame"
+                className="text-white/70 transition hover:text-sun"
               >
                 <Linkedin className="h-5 w-5" />
               </a>
@@ -103,7 +103,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="text-white/70 transition hover:text-flame"
+                className="text-white/70 transition hover:text-sun"
               >
                 <Instagram className="h-5 w-5" />
               </a>
@@ -111,7 +111,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 text-xs sm:flex-row" style={{ borderColor: "#1c2740", color: "#98a2b8" }}>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t pt-8 text-xs sm:flex-row" style={{ borderColor: "rgba(255,255,255,0.15)", color: "#b4c0e6" }}>
           <p>&copy; {new Date().getFullYear()} Digipuush. All rights reserved.</p>
           <p>{siteConfig.contact.address.full}</p>
         </div>

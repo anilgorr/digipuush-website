@@ -17,17 +17,17 @@ const rowTwo = [
   "Which SEO company in Bangalore publishes pricing?",
 ];
 
+const dots = ["bg-flame", "bg-cobalt", "bg-sun", "bg-emerald-400", "bg-sky-400"];
+
 function Row({ items, reverse = false }: { items: string[]; reverse?: boolean }) {
   return (
-    <Marquee reverse={reverse} pauseOnHover repeat={3} className="p-0 [--duration:55s] [--gap:0rem]">
-      {items.map((q) => (
+    <Marquee reverse={reverse} pauseOnHover repeat={3} className="py-2 [--duration:50s] [--gap:1rem]">
+      {items.map((q, i) => (
         <span
           key={q}
-          className="flex items-center whitespace-nowrap border-r border-navy/15 px-7 py-5 font-mono text-sm text-navy sm:text-base"
+          className="flex items-center gap-3 whitespace-nowrap rounded-full bg-white px-6 py-4 text-[15px] font-semibold text-navy shadow-[0_10px_30px_-18px_rgba(31,58,147,0.6)] sm:text-base"
         >
-          <span aria-hidden="true" className="mr-3 text-orange">
-            &rsaquo;
-          </span>
+          <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${dots[i % dots.length]}`} />
           {q}
         </span>
       ))}
@@ -37,11 +37,9 @@ function Row({ items, reverse = false }: { items: string[]; reverse?: boolean })
 
 export function PromptTicker() {
   return (
-    <div className="border-y border-navy/15">
+    <div>
       <Row items={rowOne} />
-      <div className="border-t border-navy/15">
-        <Row items={rowTwo} reverse />
-      </div>
+      <Row items={rowTwo} reverse />
     </div>
   );
 }
