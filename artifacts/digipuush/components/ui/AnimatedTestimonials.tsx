@@ -52,12 +52,14 @@ export function AnimatedTestimonials({
   const current = testimonials[active];
 
   return (
-    <div ref={containerRef} className="mx-auto max-w-3xl">
-      <Quote className="mx-auto h-9 w-9 text-orange" />
+    <div ref={containerRef} className="mx-auto max-w-4xl">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-flame text-ink">
+        <Quote className="h-6 w-6" />
+      </span>
       <div className="relative mt-6 min-h-[11rem]">
         <blockquote
           key={`quote-${active}`}
-          className="testimonial-enter text-center text-xl font-medium leading-relaxed text-navy sm:text-2xl"
+          className="testimonial-enter text-center font-display text-2xl font-semibold leading-snug tracking-[-0.01em] text-navy sm:text-3xl"
         >
           &ldquo;{current.quote}&rdquo;
         </blockquote>
@@ -67,7 +69,7 @@ export function AnimatedTestimonials({
         <button
           onClick={prev}
           aria-label="Previous testimonial"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-navy transition hover:border-orange hover:text-orange"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-sky text-cobalt transition hover:bg-cobalt hover:text-white"
         >
           <ArrowLeft className="h-4 w-4" />
         </button>
@@ -80,7 +82,7 @@ export function AnimatedTestimonials({
         <button
           onClick={next}
           aria-label="Next testimonial"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-navy transition hover:border-orange hover:text-orange"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-sky text-cobalt transition hover:bg-cobalt hover:text-white"
         >
           <ArrowRight className="h-4 w-4" />
         </button>
@@ -93,7 +95,7 @@ export function AnimatedTestimonials({
             onClick={() => setActive(i)}
             aria-label={`Go to testimonial ${i + 1}`}
             className={`h-1.5 rounded-full transition-all ${
-              i === active ? "w-6 bg-orange" : "w-2 bg-line"
+              i === active ? "w-8 bg-flame" : "w-2 bg-navy/15"
             }`}
           />
         ))}

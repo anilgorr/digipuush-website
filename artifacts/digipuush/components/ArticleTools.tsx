@@ -28,21 +28,21 @@ export function ArticleTools({
 }) {
   return (
     <div className="not-prose mb-10 space-y-5">
-      <aside className="rounded-2xl border border-orange/25 bg-orange/5 p-5">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-orange-dark">
+      <aside className="rounded-[1.75rem] bg-peach p-6 sm:p-7">
+        <p className="text-sm font-bold text-orange-dark">
           Key takeaways
         </p>
-        <p className="mt-2 text-[15px] leading-relaxed text-navy">{takeaways}</p>
+        <p className="mt-2 text-[17px] leading-relaxed text-navy">{takeaways}</p>
       </aside>
       {headings.length > 0 && (
-        <nav aria-label="On this page" className="rounded-2xl border border-line bg-mist p-5">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-orange-dark">
+        <nav aria-label="On this page" className="rounded-[1.75rem] bg-sky p-6 sm:p-7 lg:hidden">
+          <p className="text-sm font-bold text-orange-dark">
             On this page
           </p>
           <ol className="mt-3 grid gap-2 text-sm text-slate sm:grid-cols-2">
             {headings.map((heading, index) => (
               <li key={heading.id}>
-                <a className="hover:text-orange-dark hover:underline" href={`#${heading.id}`}>
+                <a className="hover:text-cobalt hover:underline" href={`#${heading.id}`}>
                   <span className="mr-2 text-xs text-orange-dark">{index + 1}.</span>
                   {heading.label}
                 </a>

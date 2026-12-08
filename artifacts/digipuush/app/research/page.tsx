@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BarChart3 } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { withSocial } from "@/lib/metadata";
+import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = withSocial({
   title: { absolute: "Digipuush Research | AI Search, AEO & AI Visibility Studies" },
@@ -20,60 +20,52 @@ export const metadata: Metadata = withSocial({
 export default function ResearchPage() {
   return (
     <>
-      <Breadcrumbs
-        items={[
+      <PageHero
+        crumbs={[
           { label: "Home", href: "/" },
           { label: "Research", href: "/research" },
         ]}
-      />
+        eyebrow="Original Research"
+        title="Digipuush Research"
+      >
+        <p className="text-xl font-semibold text-white">
+          Original research on how search is changing in the age of AI.
+        </p>
+        <p>
+          Digipuush publishes independent research on Answer Engine Optimization, AI search
+          readiness, AI visibility and the way websites are adapting for answer engines.
+        </p>
+      </PageHero>
 
-      <section className="border-b border-line bg-mist">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
-          <p className="text-sm font-semibold uppercase tracking-wide text-orange-dark">
-            Original Research
-          </p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-navy sm:text-5xl">
-            Digipuush Research
-          </h1>
-          <p className="mt-5 max-w-3xl text-xl font-semibold leading-relaxed text-navy">
-            Original research on how search is changing in the age of AI.
-          </p>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate">
-            Digipuush publishes independent research on Answer Engine Optimization, AI search
-            readiness, AI visibility and the way websites are adapting for answer engines.
-          </p>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-6 py-20">
+      <section className="mx-auto max-w-7xl px-6 py-16 sm:py-24" data-motion-section>
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-orange-dark">
+            <p className="text-sm font-bold text-orange-dark">
               Latest study
             </p>
-            <h2 className="mt-2 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-display font-extrabold tracking-[-0.03em] text-navy sm:text-3xl">
               Research reports
             </h2>
           </div>
           <span className="text-sm text-slate">1 study</span>
         </div>
 
-        <article className="group overflow-hidden rounded-3xl border border-line bg-white transition hover:border-orange/40 hover:shadow-xl hover:shadow-orange-light/10">
+        <article className="motion-item card-lift group overflow-hidden rounded-[2.5rem] border-2 border-navy/10 bg-white">
           <div className="grid lg:grid-cols-[0.72fr_1.28fr]">
-            <div className="flex min-h-64 items-center justify-center bg-navy p-8">
+            <div className="flex min-h-64 items-center justify-center bg-cobalt p-8">
               <div className="text-center">
-                <BarChart3 className="mx-auto h-10 w-10 text-orange" />
-                <div className="mt-5 text-6xl font-extrabold text-orange">78%</div>
-                <p className="mt-2 text-sm font-semibold uppercase tracking-wide text-orange-light">
+                <BarChart3 className="mx-auto h-10 w-10 text-sun" />
+                <div className="mt-5 font-display text-8xl font-extrabold tracking-[-0.04em] text-white">78%</div>
+                <p className="mt-2 text-sm font-bold text-sun">
                   Weak or Very Weak
                 </p>
               </div>
             </div>
             <div className="p-8 sm:p-10">
-              <p className="text-sm font-semibold uppercase tracking-wide text-orange-dark">
+              <p className="text-sm font-bold text-orange-dark">
                 Original Research · 2026
               </p>
-              <h3 className="mt-3 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
+              <h3 className="mt-3 text-2xl font-display font-extrabold tracking-[-0.03em] text-navy sm:text-3xl">
                 DigiPuush AI Search Readiness Benchmark 2026
               </h3>
               <p className="mt-4 font-semibold text-navy">
@@ -85,7 +77,7 @@ export default function ResearchPage() {
               </p>
               <Link
                 href="/research/ai-search-readiness-benchmark-2026"
-                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-orange-dark hover:underline"
+                className="btn-pop mt-7 inline-flex items-center gap-2 rounded-full bg-flame px-6 py-3 text-sm font-bold text-ink"
               >
                 Read the Benchmark
                 <ArrowRight className="h-4 w-4" />

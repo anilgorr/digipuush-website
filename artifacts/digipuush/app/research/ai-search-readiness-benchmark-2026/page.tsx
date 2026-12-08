@@ -81,8 +81,8 @@ function Section({
   className?: string;
 }) {
   return (
-    <section id={id} className={`scroll-mt-24 border-t border-line py-14 sm:py-16 ${className}`}>
-      <h2 className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">{title}</h2>
+    <section id={id} className={`scroll-mt-24 border-t border-navy/10 py-14 sm:py-16 ${className}`}>
+      <h2 className="text-2xl font-display font-extrabold tracking-[-0.03em] text-navy sm:text-3xl">{title}</h2>
       <div className="mt-6 space-y-5 text-[1.02rem] leading-8 text-slate">{children}</div>
     </section>
   );
@@ -148,30 +148,30 @@ export default function BenchmarkPage() {
         ]}
       />
 
-      <header className="bg-navy">
+      <header className="bg-cobalt">
         <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20">
-          <p className="text-sm font-semibold uppercase tracking-wide text-orange-light">
+          <p className="text-sm font-bold text-sun">
             Original Research · 2026
           </p>
-          <h1 className="mt-4 max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-4 max-w-4xl text-4xl font-display font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
             Digipuush AI Search Readiness Benchmark 2026
           </h1>
-          <h2 className="mt-8 max-w-4xl text-2xl font-bold leading-tight text-orange sm:text-4xl">
+          <h2 className="mt-8 max-w-4xl font-display text-2xl font-bold leading-tight tracking-[-0.02em] text-sun sm:text-4xl">
             78% of B2B websites analyzed showed Weak or Very Weak AI Search Readiness
           </h2>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed" style={{ color: "#b7bfce" }}>
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed" style={{ color: "rgba(255,255,255,0.82)" }}>
             Digipuush analyzed 50 Google-visible B2B companies across five technology categories
             to assess how effectively their websites support AI discovery, extraction,
             understanding and citation.
           </p>
-          <p className="mt-5 text-sm" style={{ color: "#8e98aa" }}>
+          <p className="mt-5 text-sm" style={{ color: "rgba(255,255,255,0.82)" }}>
             Published September 21, 2026 · Research conducted: September 2026 · Aggregate findings only
           </p>
         </div>
       </header>
 
       <div>
-        <section aria-labelledby="benchmark-overview" className="border-b border-line bg-mist">
+        <section aria-labelledby="benchmark-overview" className="bg-sky">
           <div className="mx-auto max-w-5xl px-6 py-10">
             <h2 id="benchmark-overview" className="sr-only">
               Benchmark overview
@@ -183,8 +183,8 @@ export default function BenchmarkPage() {
                 ["15", "AI Search Readiness dimensions"],
                 ["37.9", "Average readiness score / 100"],
               ].map(([value, label]) => (
-                <div key={label} className="rounded-2xl border border-line bg-white p-6">
-                  <div className="text-4xl font-extrabold tracking-tight text-orange">{value}</div>
+                <div key={label} className="rounded-[2rem] border-2 border-navy/10 bg-white p-6">
+                  <div className="text-4xl font-display font-extrabold tracking-[-0.03em] text-orange">{value}</div>
                   <p className="mt-2 text-sm font-semibold leading-relaxed text-navy">{label}</p>
                 </div>
               ))}
@@ -223,14 +223,14 @@ export default function BenchmarkPage() {
                 ["40.9 / 100", "Median readiness score", "Half of the analyzed websites scored below approximately this level and half above."],
                 ["0", "Strong or Very Strong", "None of the 50 websites reached the benchmark's Strong or Very Strong classification threshold in this publication snapshot."],
               ].map(([value, label, copy]) => (
-                <div key={label} className="rounded-2xl border border-line bg-mist p-6">
+                <div key={label} className="rounded-[2rem] bg-sky p-6">
                   <div className="text-3xl font-extrabold text-orange-dark">{value}</div>
                   <h3 className="mt-2 text-lg font-bold text-navy">{label}</h3>
                   <p className="mt-2 text-sm leading-6 text-slate">{copy}</p>
                 </div>
               ))}
             </div>
-            <p className="rounded-xl border-l-4 border-orange bg-orange/5 px-5 py-4 text-sm font-medium text-navy">
+            <p className="rounded-2xl border-l-4 border-orange bg-orange/5 px-5 py-4 text-sm font-medium text-navy">
               These results describe this defined 50-company sample and should not be generalized
               to all businesses or websites.
             </p>
@@ -244,23 +244,23 @@ export default function BenchmarkPage() {
             <div
               role="img"
               aria-label="Weak and Very Weak classifications account for 78 percent; other classifications account for 22 percent."
-              className="overflow-hidden rounded-full border border-line bg-white"
+              className="overflow-hidden rounded-full border-2 border-navy/10 bg-white"
             >
               <div className="flex h-12 w-full text-sm font-bold text-white">
                 <div className="flex items-center justify-center bg-orange" style={{ width: "78%" }}>
                   78%
                 </div>
-                <div className="flex items-center justify-center bg-navy" style={{ width: "22%" }}>
+                <div className="flex items-center justify-center bg-cobalt" style={{ width: "22%" }}>
                   22%
                 </div>
               </div>
             </div>
             <dl className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-line p-4">
+              <div className="rounded-2xl border border-navy/10 p-4">
                 <dt className="font-semibold text-navy">Weak + Very Weak</dt>
                 <dd className="mt-1 text-2xl font-extrabold text-orange-dark">78%</dd>
               </div>
-              <div className="rounded-xl border border-line p-4">
+              <div className="rounded-2xl border border-navy/10 p-4">
                 <dt className="font-semibold text-navy">Other classifications</dt>
                 <dd className="mt-1 text-2xl font-extrabold text-navy">22%</dd>
               </div>
@@ -279,7 +279,7 @@ export default function BenchmarkPage() {
                     <span className="font-semibold text-navy">{category.name}</span>
                     <span className="tabular-nums text-slate">{category.score.toFixed(1)}</span>
                   </div>
-                  <div className="h-3 overflow-hidden rounded-full bg-mist">
+                  <div className="h-3 overflow-hidden rounded-full bg-sky">
                     <div
                       className="h-full rounded-full bg-orange"
                       style={{ width: `${category.score}%` }}
@@ -288,10 +288,10 @@ export default function BenchmarkPage() {
                 </div>
               ))}
             </div>
-            <div className="overflow-x-auto rounded-2xl border border-line">
+            <div className="overflow-x-auto rounded-[2rem] border border-navy/10">
               <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
                 <caption className="sr-only">Average AI Search Readiness Score by category</caption>
-                <thead className="bg-mist text-navy">
+                <thead className="bg-sky text-navy">
                   <tr>
                     <th scope="col" className="px-5 py-3 font-semibold">Category</th>
                     <th scope="col" className="px-5 py-3 text-right font-semibold">Average Score</th>
@@ -299,7 +299,7 @@ export default function BenchmarkPage() {
                 </thead>
                 <tbody>
                   {categoryScores.map((category) => (
-                    <tr key={category.name} className="border-t border-line">
+                    <tr key={category.name} className="border-t border-navy/10">
                       <td className="px-5 py-3 text-slate">{category.name}</td>
                       <td className="px-5 py-3 text-right font-semibold tabular-nums text-navy">
                         {category.score.toFixed(1)}
@@ -336,7 +336,7 @@ export default function BenchmarkPage() {
           <Section id="dimensions" title="The 15 AI Search Readiness Dimensions">
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {dimensions.map(([name, description], index) => (
-                <div key={name} className="rounded-2xl border border-line bg-white p-5">
+                <div key={name} className="rounded-[2rem] border-2 border-navy/10 bg-white p-5">
                   <div className="text-xs font-bold tracking-widest text-orange-dark">
                     {String(index + 1).padStart(2, "0")}
                   </div>
@@ -419,12 +419,12 @@ export default function BenchmarkPage() {
                 and more consistently demonstrated evidence across relevant website content. The
                 15 dimension scores were converted into a 100-point AI Search Readiness Score.
               </p>
-              <div className="mt-5 overflow-x-auto rounded-2xl border border-line">
+              <div className="mt-5 overflow-x-auto rounded-[2rem] border border-navy/10">
                 <table className="w-full min-w-[30rem] border-collapse text-left text-sm">
                   <caption className="sr-only">
                     AI Search Readiness Score classification thresholds
                   </caption>
-                  <thead className="bg-mist text-navy">
+                  <thead className="bg-sky text-navy">
                     <tr>
                       <th scope="col" className="px-5 py-3 font-semibold">Score</th>
                       <th scope="col" className="px-5 py-3 font-semibold">Classification</th>
@@ -438,7 +438,7 @@ export default function BenchmarkPage() {
                       ["35–49.9", "Weak"],
                       ["Below 35", "Very Weak"],
                     ].map(([score, classification]) => (
-                      <tr key={score} className="border-t border-line">
+                      <tr key={score} className="border-t border-navy/10">
                         <td className="px-5 py-3 font-semibold tabular-nums text-navy">{score}</td>
                         <td className="px-5 py-3 text-slate">{classification}</td>
                       </tr>
@@ -458,7 +458,7 @@ export default function BenchmarkPage() {
                 manual quality-assurance review for incomplete or ambiguous observations.
               </p>
             </div>
-            <div className="rounded-2xl border border-orange/30 bg-orange/5 p-5">
+            <div className="rounded-[2rem] border border-orange/30 bg-orange/5 p-5">
               <h3 className="font-bold text-navy">Publication snapshot</h3>
               <p className="mt-2 text-sm leading-7">
                 The figures on this page reflect the aggregate benchmark dataset selected for the
@@ -470,7 +470,7 @@ export default function BenchmarkPage() {
           </Section>
 
           <Section id="limitations" title="Important Limitations">
-            <div className="rounded-2xl border border-orange/30 bg-orange/5 p-6">
+            <div className="rounded-[2rem] border border-orange/30 bg-orange/5 p-6">
               <ul className="space-y-3">
                 {limitations.map((limitation) => (
                   <li key={limitation} className="flex items-start gap-3">
@@ -498,25 +498,25 @@ export default function BenchmarkPage() {
           </Section>
         </article>
 
-        <section className="bg-navy">
+        <section className="bg-cobalt">
           <div className="mx-auto max-w-5xl px-6 py-16 text-center">
-            <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <h2 className="text-2xl font-display font-extrabold tracking-[-0.03em] text-white sm:text-3xl">
               Is Your Website Ready for AI Search?
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl leading-relaxed" style={{ color: "#a3adc2" }}>
+            <p className="mx-auto mt-4 max-w-2xl leading-relaxed" style={{ color: "rgba(255,255,255,0.82)" }}>
               See how your website performs across the same types of signals examined in the
               Digipuush AI Search Readiness Benchmark.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link
                 href="/contact"
-                className="rounded-lg bg-orange px-6 py-3 text-sm font-semibold text-white transition hover:bg-orange-dark"
+                className="btn-pop rounded-full bg-flame px-6 py-3 text-sm font-bold text-ink transition"
               >
                 Get a Free AI Visibility Audit
               </Link>
               <Link
                 href="/services/aeo-services"
-                className="rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="rounded-2xl border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Explore AEO Services
               </Link>

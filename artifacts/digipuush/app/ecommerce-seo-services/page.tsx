@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FAQSection } from "@/components/FAQSection";
 import { AuthorBox } from "@/components/AuthorBox";
 import { LastUpdated } from "@/components/LastUpdated";
@@ -7,6 +6,8 @@ import { CTABanner } from "@/components/CTABanner";
 import { PlatformCloud } from "@/components/PlatformCloud";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { withSocial } from "@/lib/metadata";
+import { PageHero } from "@/components/PageHero";
+import { ArticleShell } from "@/components/ArticleShell";
 
 export const metadata: Metadata = withSocial({
   title: "eCommerce SEO Services India",
@@ -33,24 +34,24 @@ const faqs = [
 export default function EcommerceSeoPage() {
   return (
     <>
-      <Breadcrumbs
-        items={[
+      <PageHero
+        crumbs={[
           { label: "Home", href: "/" },
           { label: "eCommerce SEO Services", href: "/ecommerce-seo-services" },
         ]}
-      />
-      <article className="mx-auto max-w-3xl px-6 py-16">
-        <LastUpdated date="2026-05-30" />
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-          eCommerce SEO services
-        </h1>
-        <p className="mt-6 text-[17px] leading-relaxed text-slate">
+        meta={<LastUpdated date="2026-05-30" onDark />}
+        title="eCommerce SEO services"
+        wide
+      >
+        <p>
           Digipuush optimizes online stores for both organic search rankings and AI shopping
           visibility — covering category and product page structure, technical SEO at scale,
           and content that AI assistants can confidently recommend.
         </p>
+      </PageHero>
+      <ArticleShell>
 
-        <div className="prose-digipuush mt-10">
+        <div className="prose-digipuush mt-12">
           <h2>What does e-commerce SEO involve?</h2>
           <p>
             E-commerce SEO covers category page optimization, product page content and schema
@@ -76,7 +77,7 @@ export default function EcommerceSeoPage() {
         <div className="mt-16">
           <AuthorBox />
         </div>
-      </article>
+      </ArticleShell>
       <PlatformCloud />
       <TestimonialsSection />
       <CTABanner />

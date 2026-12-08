@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FAQSection } from "@/components/FAQSection";
 import { AuthorBox } from "@/components/AuthorBox";
 import { LastUpdated } from "@/components/LastUpdated";
@@ -9,6 +8,8 @@ import { PlatformCloud } from "@/components/PlatformCloud";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { siteConfig } from "@/lib/site";
 import { withSocial } from "@/lib/metadata";
+import { PageHero } from "@/components/PageHero";
+import { ArticleShell } from "@/components/ArticleShell";
 
 export const metadata: Metadata = withSocial({
   title: "SEO Company in Bangalore | AI SEO, AEO & GEO Services",
@@ -47,25 +48,25 @@ const faqs = [
 export default function SeoBangalorePage() {
   return (
     <>
-      <Breadcrumbs
-        items={[
+      <PageHero
+        crumbs={[
           { label: "Home", href: "/" },
           { label: "SEO Company in Bangalore", href: "/seo-company-in-bangalore" },
         ]}
-      />
-      <article className="mx-auto max-w-3xl px-6 py-16">
-        <LastUpdated date="2026-12-03" />
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-          SEO company in Bangalore for Google and AI search
-        </h1>
-        <p className="mt-6 text-[17px] leading-relaxed text-slate">
+        meta={<LastUpdated date="2026-12-03" onDark />}
+        title="SEO company in Bangalore for Google and AI search"
+        wide
+      >
+        <p>
           Digipuush is an AI-first SEO company based in Dollars Colony, Bangalore. We help local
           and national businesses rank higher on Google and get cited by ChatGPT, Perplexity,
           and Gemini through one combined SEO, AEO, and GEO strategy. Packages start at
           ₹25,000/month, and the pricing is published.
         </p>
+      </PageHero>
+      <ArticleShell>
 
-        <div className="prose-digipuush mt-10">
+        <div className="prose-digipuush mt-12">
           <h2>What makes an SEO company effective for Bangalore businesses?</h2>
           <p>
             An effective SEO company for Bangalore businesses combines strong technical SEO
@@ -166,7 +167,7 @@ export default function SeoBangalorePage() {
         <div className="mt-16">
           <AuthorBox />
         </div>
-      </article>
+      </ArticleShell>
       <PlatformCloud />
       <TestimonialsSection />
       <CTABanner />

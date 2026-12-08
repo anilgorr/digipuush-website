@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
+import { ViewportAnimations } from "@/components/ui/ViewportAnimations";
 import { siteConfig } from "@/lib/site";
 
 const inter = Inter({
@@ -134,6 +135,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main>{children}</main>
         <Footer />
+        <ViewportAnimations />
       </body>
     </html>
   );

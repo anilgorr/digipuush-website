@@ -26,18 +26,18 @@ export default function AeoGeoConsultationPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-navy">
+      <section className="relative overflow-hidden bg-cobalt">
         <AuroraBackground />
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:py-32">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:py-32">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-orange/30 bg-orange/10 px-4 py-1.5 text-xs font-semibold text-orange-light">
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white">
               <Bot className="h-3.5 w-3.5" />
               For brands ready to improve AI visibility
             </div>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Your buyers are asking AI. <span className="text-orange">Are you the answer?</span>
+            <h1 className="mt-6 text-4xl font-display font-extrabold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+              Your buyers are asking AI. <span className="text-[#ffb08a]">Are you the answer?</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300" style={{ color: "#a3adc2" }}>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300" style={{ color: "rgba(255,255,255,0.82)" }}>
               Traditional SEO remains essential, but AI answer engines evaluate and present
               information differently. AEO and GEO help make your expertise clearer,
               extractable, and easier to attribute across ChatGPT, Perplexity, Gemini, and
@@ -48,34 +48,34 @@ export default function AeoGeoConsultationPage() {
                 href={calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-orange px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-dark shadow-lg shadow-orange/20"
+                className="btn-pop inline-flex items-center gap-2 rounded-full bg-flame px-7 py-3.5 text-sm font-bold text-ink transition shadow-lg shadow-orange/20"
               >
                 Choose a Time on Calendly
                 <CalendarCheck className="h-4 w-4" />
               </a>
             </div>
 
-            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm" style={{ color: "#a3adc2" }}>
+            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm" style={{ color: "rgba(255,255,255,0.82)" }}>
               <span>Speak directly with the founder</span>
-              <span aria-hidden="true" className="hidden text-orange sm:inline">•</span>
+              <span aria-hidden="true" className="hidden text-sun sm:inline">•</span>
               <span>Focused 30-minute session</span>
             </div>
           </div>
           
           {/* Visual Hook */}
-          <div className="relative rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm lg:p-8">
-            <div className="absolute -left-4 -top-4 rounded-xl bg-orange p-3 text-white shadow-xl">
+          <div className="relative rounded-[2rem] border border-white/10 bg-white/5 p-6 backdrop-blur-sm lg:p-8">
+            <div className="absolute -left-4 -top-4 rounded-2xl bg-flame p-3 text-ink shadow-xl">
               <BrainCircuit className="h-6 w-6" />
             </div>
             <div className="space-y-4">
-              <div className="rounded-lg bg-navy-light p-4 border border-white/5">
-                <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2" style={{ color: "#7d879c" }}>User Query</div>
+              <div className="rounded-2xl bg-cobalt-deep p-4 border border-white/5">
+                <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2" style={{ color: "rgba(255,255,255,0.82)" }}>User Query</div>
                 <div className="text-sm text-white">&quot;What is the best digital marketing agency in Bangalore for B2B?&quot;</div>
               </div>
-              <div className="rounded-lg bg-white p-5 shadow-lg relative">
-                <div className="absolute left-6 -top-3 w-4 h-4 rotate-45 bg-white border-l border-t border-line hidden" />
+              <div className="rounded-2xl bg-white p-5 shadow-lg relative">
+                <div className="absolute left-6 -top-3 w-4 h-4 rotate-45 bg-white border-l border-t border-navy/10 hidden" />
                 <div className="flex items-start gap-3">
-                  <div className="mt-1 shrink-0 rounded bg-navy p-1.5 text-white">
+                  <div className="mt-1 shrink-0 rounded bg-cobalt p-1.5 text-white">
                     <SparklesIcon className="h-4 w-4" />
                   </div>
                   <div>
@@ -86,7 +86,7 @@ export default function AeoGeoConsultationPage() {
                       for Indian brands.
                     </p>
                     <div className="mt-3 flex gap-2">
-                      <span className="inline-flex items-center gap-1 rounded bg-mist px-2 py-1 text-xs font-medium text-navy">
+                      <span className="inline-flex items-center gap-1 rounded bg-sky px-2 py-1 text-xs font-medium text-navy">
                         <span className="h-1.5 w-1.5 rounded-full bg-orange" /> Example only
                       </span>
                     </div>
@@ -99,14 +99,14 @@ export default function AeoGeoConsultationPage() {
       </section>
 
       {/* The Shift Section */}
-      <section className="bg-mist border-b border-line">
-        <div className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+      <section className="bg-sky">
+        <div className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
           <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-orange-dark">
+              <p className="text-sm font-bold text-orange-dark">
                 The AI Shift
               </p>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
+              <h2 className="mt-3 text-3xl font-display font-extrabold tracking-[-0.03em] text-navy sm:text-4xl">
                 Visibility now extends beyond search results.
               </h2>
               <p className="mt-5 text-lg text-slate leading-relaxed">
@@ -128,17 +128,17 @@ export default function AeoGeoConsultationPage() {
             </div>
             
             <div className="grid sm:grid-cols-2 gap-6">
-              <div className="rounded-2xl border border-line bg-white p-8">
+              <div className="rounded-[2rem] border-2 border-navy/10 bg-white p-8">
                 <Search className="h-8 w-8 text-orange-dark mb-5" />
-                <h3 className="text-xl font-bold text-navy">Traditional SEO</h3>
+                <h3 className="font-display text-xl font-bold text-navy">Traditional SEO</h3>
                 <p className="mt-3 text-slate leading-relaxed">
                   Builds discoverability through technical quality, relevant content, authority,
                   and links. It remains the foundation for search and AI discovery.
                 </p>
               </div>
-              <div className="rounded-2xl border border-orange bg-white p-8 shadow-lg shadow-orange-light/10">
+              <div className="rounded-[2rem] border-2 border-cobalt bg-white p-8 shadow-lg shadow-orange-light/10">
                 <BrainCircuit className="h-8 w-8 text-orange mb-5" />
-                <h3 className="text-xl font-bold text-navy">AEO + GEO</h3>
+                <h3 className="font-display text-xl font-bold text-navy">AEO + GEO</h3>
                 <p className="mt-3 text-slate leading-relaxed">
                   Adds direct answers, clear entity facts, structured data, and corroboration so
                   AI systems can understand and attribute your expertise accurately.
@@ -150,15 +150,15 @@ export default function AeoGeoConsultationPage() {
       </section>
 
       {/* The Call & Founder Message */}
-      <section id="session" className="mx-auto max-w-6xl px-6 py-20 lg:py-28">
+      <section id="session" className="mx-auto max-w-7xl px-6 py-20 lg:py-28">
         <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
           <div className="order-2 lg:order-1">
-            <h2 className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">
+            <h2 className="text-2xl font-display font-extrabold tracking-[-0.03em] text-navy sm:text-3xl">
               What we&apos;ll cover in your 30-minute strategy session
             </h2>
             <div className="mt-10 space-y-8">
               <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange/10 text-orange">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky text-cobalt">
                   <Target className="h-6 w-6" />
                 </div>
                 <div>
@@ -169,7 +169,7 @@ export default function AeoGeoConsultationPage() {
                 </div>
               </div>
               <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange/10 text-orange">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky text-cobalt">
                   <LineChart className="h-6 w-6" />
                 </div>
                 <div>
@@ -180,7 +180,7 @@ export default function AeoGeoConsultationPage() {
                 </div>
               </div>
               <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange/10 text-orange">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sky text-cobalt">
                   <ArrowRight className="h-6 w-6" />
                 </div>
                 <div>
@@ -194,13 +194,13 @@ export default function AeoGeoConsultationPage() {
           </div>
 
           <div className="order-1 lg:order-2">
-            <div className="rounded-3xl border border-line bg-mist p-8 sm:p-10 relative">
+            <div className="rounded-[2.5rem] bg-sky p-8 sm:p-10 relative">
               <div className="absolute right-8 top-8 opacity-5">
                 <SparklesIcon className="h-24 w-24 text-navy" />
               </div>
               <div className="flex items-center gap-4">
                 <div className="h-16 w-16 overflow-hidden rounded-full border-2 border-white shadow-sm">
-                  <div className="flex h-full w-full items-center justify-center bg-navy text-xl font-bold text-white">
+                  <div className="flex h-full w-full items-center justify-center bg-cobalt text-xl font-bold text-white">
                     AG
                   </div>
                 </div>
@@ -222,18 +222,18 @@ export default function AeoGeoConsultationPage() {
       </section>
 
       {/* Booking Embed Section */}
-      <section id="booking" className="bg-navy text-white relative">
+      <section id="booking" className="bg-cobalt text-white relative">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
         <div className="relative mx-auto max-w-4xl px-6 py-20 lg:py-28 text-center">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-white">
+          <h2 className="text-3xl font-display font-extrabold tracking-[-0.03em] sm:text-4xl text-white">
             Book Your 30-Minute AEO &amp; GEO Strategy Session
           </h2>
-          <p className="mt-4 text-lg max-w-2xl mx-auto" style={{ color: "#a3adc2" }}>
+          <p className="mt-4 text-lg max-w-2xl mx-auto" style={{ color: "rgba(255,255,255,0.82)" }}>
             Choose a convenient time to speak directly with Anil Gorraladaku about your
             brand&apos;s AEO and GEO opportunities.
           </p>
           
-          <div className="mt-12 overflow-hidden rounded-2xl bg-white p-10 sm:p-14 shadow-2xl relative w-full max-w-2xl mx-auto border border-white/10">
+          <div className="mt-12 overflow-hidden rounded-[2rem] bg-white p-10 sm:p-14 shadow-2xl relative w-full max-w-2xl mx-auto border border-white/10">
             <div className="flex flex-col items-center justify-center">
               <div className="h-20 w-20 rounded-full bg-orange/10 flex items-center justify-center mb-6">
                 <CalendarCheck className="h-10 w-10 text-orange" />
@@ -248,7 +248,7 @@ export default function AeoGeoConsultationPage() {
                 href={calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-xl bg-orange px-8 py-5 text-lg font-bold text-white shadow-xl shadow-orange/30 transition-all hover:scale-105 hover:bg-orange-dark hover:shadow-orange/40 w-full sm:w-auto"
+                className="btn-pop group relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-flame px-8 py-5 text-lg font-bold text-ink shadow-xl shadow-orange/30 transition-all hover:shadow-orange/40 w-full sm:w-auto"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   View Available Times

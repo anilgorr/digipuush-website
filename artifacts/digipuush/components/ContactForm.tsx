@@ -53,18 +53,18 @@ export function ContactForm() {
       <input type="hidden" name="form-name" value="contact" />
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="text-sm font-medium text-navy">
+          <label htmlFor="name" className="text-sm font-semibold text-navy">
             Name
           </label>
           <input
             id="name"
             name="name"
             required
-            className="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm outline-none focus:border-orange"
+            className="mt-1.5 w-full rounded-2xl border-2 border-navy/10 bg-white px-4 py-3 text-[15px] outline-none transition focus:border-cobalt focus:ring-4 focus:ring-cobalt/10"
           />
         </div>
         <div>
-          <label htmlFor="email" className="text-sm font-medium text-navy">
+          <label htmlFor="email" className="text-sm font-semibold text-navy">
             Email
           </label>
           <input
@@ -72,11 +72,11 @@ export function ContactForm() {
             name="email"
             type="email"
             required
-            className="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm outline-none focus:border-orange"
+            className="mt-1.5 w-full rounded-2xl border-2 border-navy/10 bg-white px-4 py-3 text-[15px] outline-none transition focus:border-cobalt focus:ring-4 focus:ring-cobalt/10"
           />
         </div>
         <div>
-          <label htmlFor="phone" className="text-sm font-medium text-navy">
+          <label htmlFor="phone" className="text-sm font-semibold text-navy">
             Phone
           </label>
           <input
@@ -84,22 +84,22 @@ export function ContactForm() {
             name="phone"
             type="tel"
             required
-            className="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm outline-none focus:border-orange"
+            className="mt-1.5 w-full rounded-2xl border-2 border-navy/10 bg-white px-4 py-3 text-[15px] outline-none transition focus:border-cobalt focus:ring-4 focus:ring-cobalt/10"
           />
         </div>
         <div>
-          <label htmlFor="company" className="text-sm font-medium text-navy">
+          <label htmlFor="company" className="text-sm font-semibold text-navy">
             Company (optional)
           </label>
           <input
             id="company"
             name="company"
-            className="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm outline-none focus:border-orange"
+            className="mt-1.5 w-full rounded-2xl border-2 border-navy/10 bg-white px-4 py-3 text-[15px] outline-none transition focus:border-cobalt focus:ring-4 focus:ring-cobalt/10"
           />
         </div>
       </div>
       <div>
-        <label htmlFor="message" className="text-sm font-medium text-navy">
+        <label htmlFor="message" className="text-sm font-semibold text-navy">
           What are you looking for help with?
         </label>
         <textarea
@@ -107,7 +107,7 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
-          className="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm outline-none focus:border-orange"
+          className="mt-1.5 w-full rounded-2xl border-2 border-navy/10 bg-white px-4 py-3 text-[15px] outline-none transition focus:border-cobalt focus:ring-4 focus:ring-cobalt/10"
         />
       </div>
       {/* Honeypot — hidden from real users */}
@@ -127,7 +127,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex items-center justify-center gap-2 rounded-lg bg-orange px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-dark disabled:opacity-70"
+        className="btn-pop inline-flex items-center justify-center gap-2 rounded-full bg-flame px-8 py-4 text-[15px] font-bold text-ink disabled:opacity-70"
       >
         {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
         Get a Free AI Visibility Audit

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { FAQSection } from "@/components/FAQSection";
 import { AuthorBox } from "@/components/AuthorBox";
@@ -11,6 +10,8 @@ import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/lib/site";
 import { withSocial } from "@/lib/metadata";
+import { PageHero } from "@/components/PageHero";
+import { ArticleShell } from "@/components/ArticleShell";
 
 const LAST_UPDATED = "2026-11-19";
 
@@ -90,13 +91,13 @@ export default function GeoVsSeoPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "GEO vs SEO", href: "/geo-vs-seo" }]} />
-      <article className="mx-auto max-w-3xl px-6 py-16">
-        <LastUpdated date={LAST_UPDATED} />
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-          GEO vs SEO: what&apos;s the difference, and do you need both?
-        </h1>
-        <p className="mt-6 text-[17px] leading-relaxed text-slate">
+      <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "GEO vs SEO", href: "/geo-vs-seo" }]}
+        meta={<LastUpdated date={LAST_UPDATED} onDark />}
+        title={<>GEO vs SEO: what&apos;s the difference, and do you need both?</>}
+        wide
+      >
+        <p>
           SEO optimizes your pages to rank in the list of search results; GEO (Generative Engine
           Optimization) optimizes how generative AI systems like ChatGPT, Gemini, and Perplexity
           summarize, represent, and cite your brand when they write an answer. SEO earns you a
@@ -104,12 +105,14 @@ export default function GeoVsSeoPage() {
           foundation, and the comparison below shows where SEO and GEO overlap and where they
           part ways.
         </p>
+      </PageHero>
+      <ArticleShell>
 
-        <div className="mt-10">
+        <div data-motion-section>
           <ComparisonTable leftLabel="Traditional SEO" rightLabel="GEO" rows={rows} />
         </div>
 
-        <div className="prose-digipuush mt-10">
+        <div className="prose-digipuush mt-12">
           <h2>What is SEO?</h2>
           <p>
             Search Engine Optimization is the practice of making your website rank higher in the
@@ -225,7 +228,7 @@ export default function GeoVsSeoPage() {
         <div className="mt-16">
           <AuthorBox />
         </div>
-      </article>
+      </ArticleShell>
       <PlatformCloud />
       <TestimonialsSection />
       <CTABanner />

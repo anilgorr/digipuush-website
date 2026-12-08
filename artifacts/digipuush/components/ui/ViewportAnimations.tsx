@@ -1,8 +1,12 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export function ViewportAnimations() {
+  // Re-scan on every client-side navigation so each page's sections animate.
+  const pathname = usePathname();
+
   useEffect(() => {
     const root = document.documentElement;
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-motion-section]"));
@@ -28,7 +32,7 @@ export function ViewportAnimations() {
       observer.disconnect();
       root.classList.remove("motion-ready");
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

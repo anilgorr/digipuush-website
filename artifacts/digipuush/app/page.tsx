@@ -6,11 +6,10 @@ import { CTABanner } from "@/components/CTABanner";
 import { FAQSection } from "@/components/FAQSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { Marquee } from "@/components/ui/Marquee";
-import { ViewportAnimations } from "@/components/ui/ViewportAnimations";
 import { CountUp } from "@/components/home/CountUp";
 import { HeroChat } from "@/components/home/HeroChat";
 import { PromptTicker } from "@/components/home/PromptTicker";
-import { ServiceArt } from "@/components/home/ServiceArt";
+import { ServiceArt, serviceTones } from "@/components/home/ServiceArt";
 import { siteConfig } from "@/lib/site";
 import { platforms, statCounters } from "@/lib/social";
 import { getServiceSlugs, getServiceContent } from "@/lib/content";
@@ -117,13 +116,6 @@ const caseMetrics = [
   { value: "62%", label: "Increase in organic signup traffic" },
   { value: "5 mo", label: "To first-page AI visibility" },
 ];
-
-const serviceTones: Record<string, string> = {
-  "aeo-services": "bg-cobalt",
-  "geo-services": "bg-flame",
-  "ai-seo": "bg-sun",
-  seo: "bg-navy",
-};
 
 const stagger = (index: number, step = 110) =>
   ({ "--motion-delay": `${index * step}ms` }) as CSSProperties;
@@ -611,7 +603,6 @@ export default function HomePage() {
       </section>
 
       <CTABanner />
-      <ViewportAnimations />
     </>
   );
 }
