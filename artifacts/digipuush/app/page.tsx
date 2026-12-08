@@ -58,22 +58,22 @@ const process = [
   {
     step: "1",
     title: "Audit your AI visibility",
-    body: "We map exactly where you show up — and where you're invisible — across Google, ChatGPT, Perplexity, Gemini, and AI Overviews.",
+    body: "We map where you show up, and where you're invisible, across Google and the AI answer engines.",
   },
   {
     step: "2",
     title: "Restructure for extraction",
-    body: "We rewrite content into clear, quotable answers and add machine-readable schema so AI systems trust and cite you by name.",
+    body: "Clear, quotable answers and machine-readable schema, so AI systems cite you by name.",
   },
   {
     step: "3",
     title: "Build authority & rankings",
-    body: "Technical SEO, on-page optimization, and citation-worthy content that ranks on Google and earns mentions in AI answers.",
+    body: "Technical SEO and citation-worthy content that ranks on Google and earns AI mentions.",
   },
   {
     step: "4",
     title: "Monitor & report",
-    body: "We track your citations and rankings month over month, so you can see AI visibility grow — not just guess at it.",
+    body: "Citations and rankings tracked month over month, so you see AI visibility grow.",
   },
 ];
 
@@ -336,45 +336,53 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Process */}
-      <section className="bg-peach py-20 sm:py-28" data-motion-section>
-        <div className="mx-auto max-w-7xl px-6">
-          <Eyebrow>How we work</Eyebrow>
-          <h2 className={`mt-5 text-navy ${h2Class}`}>
-            Four steps. <span className="text-orange">No guesswork.</span>
-          </h2>
-          <p className="mt-4 max-w-md text-[17px] leading-relaxed text-slate">
-            A repeatable system for getting you cited.
-          </p>
-          <div className="relative mt-14">
-            <div
-              aria-hidden="true"
-              className="absolute left-7 right-[calc(25%-3.25rem)] top-7 hidden h-1 rounded-full bg-white lg:block"
-            >
-              <div className="line-fill h-full w-full rounded-full bg-flame" />
+          {/* How we work: slim strip */}
+          <div className="motion-item mt-8 rounded-[2rem] bg-peach p-7 sm:p-9" style={stagger(4)}>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-navy sm:text-3xl">
+                <span className="mr-3 align-middle text-sm font-bold tracking-normal text-orange-dark">
+                  How we work
+                </span>
+                Four steps. <span className="text-orange">No guesswork.</span>
+              </h3>
+              <Link
+                href="/services/aeo-services"
+                className="inline-flex shrink-0 items-center gap-1.5 text-sm font-bold text-orange-dark hover:underline"
+              >
+                See the full process
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
-            <ol className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-              {process.map((p, i) => (
-                <li key={p.step} className="motion-item" style={stagger(i, 220)}>
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-flame font-display text-2xl font-extrabold text-ink shadow-[0_12px_24px_-10px_rgba(255,107,53,0.9)] ring-8 ring-peach">
-                    {p.step}
-                  </span>
-                  <h3 className="mt-6 font-display text-xl font-bold tracking-[-0.01em] text-navy sm:text-2xl">
-                    {p.title}
-                  </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-slate">{p.body}</p>
-                </li>
-              ))}
-            </ol>
+            <div className="relative mt-7">
+              <div
+                aria-hidden="true"
+                className="absolute left-5 right-[calc(25%-2.5rem)] top-5 hidden h-[3px] rounded-full bg-white lg:block"
+              >
+                <div className="line-fill h-full w-full rounded-full bg-flame" />
+              </div>
+              <ol className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {process.map((p) => (
+                  <li key={p.step} className="flex gap-4 lg:block">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-flame font-display text-lg font-extrabold text-ink ring-[6px] ring-peach">
+                      {p.step}
+                    </span>
+                    <div className="lg:mt-4">
+                      <h4 className="font-display text-lg font-bold tracking-[-0.01em] text-navy">
+                        {p.title}
+                      </h4>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate">{p.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Why AI visibility matters */}
-      <section className="py-20 sm:py-28" data-motion-section>
+      <section className="pb-20 sm:pb-28" data-motion-section>
         <div className="mx-auto max-w-7xl px-6">
           <Eyebrow>Why AI visibility matters now</Eyebrow>
           <h2 className={`mt-5 max-w-3xl text-navy ${h2Class}`}>
