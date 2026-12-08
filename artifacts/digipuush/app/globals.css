@@ -291,53 +291,122 @@ body {
 }
 
 .prose-digipuush h2 {
-  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
   font-weight: 700;
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
+  line-height: 1.12;
+  margin-top: 3.25rem;
+  margin-bottom: 1.1rem;
   color: var(--color-navy);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
+  scroll-margin-top: 7rem;
+}
+
+.prose-digipuush h2::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 0.25rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background: var(--color-flame);
+}
+
+.prose-digipuush > :first-child,
+.prose-digipuush > h2:first-child {
+  margin-top: 0;
 }
 
 .prose-digipuush h3 {
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-top: 1.75rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-top: 2rem;
   margin-bottom: 0.75rem;
   color: var(--color-navy);
+  letter-spacing: -0.015em;
 }
 
 .prose-digipuush p {
-  color: var(--color-slate);
-  line-height: 1.75;
-  margin-bottom: 1.25rem;
+  color: #3d4658;
+  line-height: 1.8;
+  margin-bottom: 1.35rem;
+  font-size: 1.0925rem;
+}
+
+.prose-digipuush > p:first-child {
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--color-navy);
+}
+
+.prose-digipuush ul,
+.prose-digipuush ol {
+  padding-left: 0;
+  margin-bottom: 1.5rem;
+  color: #3d4658;
   font-size: 1.0625rem;
 }
 
 .prose-digipuush ul {
-  list-style: disc;
-  padding-left: 1.5rem;
-  margin-bottom: 1.25rem;
-  color: var(--color-slate);
+  list-style: none;
+}
+
+.prose-digipuush ul > li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.prose-digipuush ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  top: 0.72em;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-flame);
 }
 
 .prose-digipuush ol {
-  list-style: decimal;
-  padding-left: 1.5rem;
-  margin-bottom: 1.25rem;
-  color: var(--color-slate);
+  list-style: none;
+  counter-reset: step;
+}
+
+.prose-digipuush ol > li {
+  position: relative;
+  padding-left: 2.6rem;
+  counter-increment: step;
+}
+
+.prose-digipuush ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--color-sky);
+  color: var(--color-cobalt);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 800;
 }
 
 .prose-digipuush li {
-  margin-bottom: 0.5rem;
-  line-height: 1.7;
+  margin-bottom: 0.7rem;
+  line-height: 1.75;
 }
 
 .prose-table-wrap {
   overflow-x: auto;
-  margin-bottom: 1.5rem;
-  border: 1px solid var(--color-line);
-  border-radius: 1rem;
+  margin: 2rem 0;
+  border: 2px solid rgb(13 21 38 / 0.1);
+  border-radius: 1.5rem;
 }
 
 .prose-digipuush table {
@@ -348,29 +417,51 @@ body {
 }
 
 .prose-digipuush thead {
-  background-color: var(--color-mist);
+  background-color: var(--color-cobalt);
 }
 
 .prose-digipuush th {
-  padding: 0.75rem 1.25rem;
+  padding: 0.95rem 1.25rem;
   text-align: left;
-  font-weight: 600;
-  color: var(--color-navy);
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: white;
 }
 
 .prose-digipuush td {
-  padding: 0.75rem 1.25rem;
-  color: var(--color-slate);
-  border-top: 1px solid var(--color-line);
+  padding: 0.9rem 1.25rem;
+  color: #3d4658;
+  border-top: 1px solid rgb(13 21 38 / 0.1);
+}
+
+.prose-digipuush tbody tr:nth-child(even) {
+  background-color: rgb(233 239 255 / 0.5);
 }
 
 .prose-digipuush strong {
   color: var(--color-navy);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .prose-digipuush a {
-  color: var(--color-orange-dark);
+  color: var(--color-cobalt);
+  font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration-color: var(--color-flame);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: background-color 200ms ease-out;
+}
+
+.prose-digipuush a:hover {
+  background-color: var(--color-butter);
+}
+
+.prose-digipuush blockquote {
+  margin: 2rem 0;
+  padding: 1.5rem 1.75rem;
+  border-radius: 1.5rem;
+  background: var(--color-peach);
+  color: var(--color-navy);
+  font-size: 1.15rem;
 }

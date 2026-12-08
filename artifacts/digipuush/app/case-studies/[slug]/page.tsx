@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { LastUpdated } from "@/components/LastUpdated";
 import { AuthorBox } from "@/components/AuthorBox";
 import { FAQSection } from "@/components/FAQSection";
@@ -10,6 +9,9 @@ import { MDXContent } from "@/components/MDXContent";
 import { getCaseStudySlugs, getCaseStudyContent } from "@/lib/content";
 import { siteConfig } from "@/lib/site";
 import { withSocial } from "@/lib/metadata";
+import { PageHero } from "@/components/PageHero";
+import { ArticleShell } from "@/components/ArticleShell";
+import { getArticleHeadings } from "@/components/ArticleTools";
 
 export function generateStaticParams() {
   return getCaseStudySlugs().map((slug) => ({ slug }));
@@ -78,29 +80,23 @@ export default async function CaseStudyPage({
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs
-        items={[
+      <PageHero
+        crumbs={[
           { label: "Home", href: "/" },
           { label: "Case Studies", href: "/case-studies" },
           { label: heading, href: `/case-studies/${slug}` },
         ]}
+        meta={<LastUpdated date={frontmatter.dateModified} onDark />}
+        eyebrow={frontmatter.client}
+        title={heading}
       />
-      <article className="mx-auto max-w-3xl px-6 py-16">
-        <LastUpdated date={frontmatter.dateModified} />
-        <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-orange-dark">
-          {frontmatter.client}
-        </p>
-        <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-          {heading}
-        </h1>
-        <div className="mt-8">
-          <MDXContent source={content} />
-        </div>
+      <ArticleShell headings={getArticleHeadings(content)}>
+        <MDXContent source={content} />
         <FAQSection faqs={frontmatter.faqs} />
-        <div className="mt-16">
+        <div className="mt-14">
           <AuthorBox />
         </div>
-      </article>
+      </ArticleShell>
       <CTABanner />
     </>
   );

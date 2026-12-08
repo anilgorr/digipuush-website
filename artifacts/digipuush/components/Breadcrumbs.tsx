@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { JsonLd } from "./JsonLd";
 import { siteConfig } from "@/lib/site";
 
@@ -7,7 +8,7 @@ export type Crumb = {
   href: string;
 };
 
-export function Breadcrumbs({ items }: { items: Crumb[] }) {
+export function Breadcrumbs({ items, onDark = false }: { items: Crumb[]; onDark?: boolean }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -20,16 +21,25 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   };
 
   return (
-    <nav aria-label="Breadcrumb" className="border-b border-line bg-mist">
+    <nav aria-label="Breadcrumb" className={onDark ? "" : "border-b border-navy/10 bg-sky"}>
       <JsonLd data={jsonLd} />
-      <ol className="mx-auto flex max-w-6xl flex-wrap items-center gap-1.5 px-6 py-3 text-sm text-slate">
+      <ol
+        className={`flex flex-wrap items-center gap-1.5 text-sm ${
+          onDark ? "text-white/75" : "mx-auto max-w-7xl px-6 py-3 text-slate"
+        }`}
+      >
         {items.map((item, i) => (
-          <li key={item.href} className="flex items-center gap-1.5">
-            {i > 0 && <span className="text-line">/</span>}
+          <li key={item.href} className="flex min-w-0 items-center gap-1.5">
+            {i > 0 && <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0 opacity-60" />}
             {i === items.length - 1 ? (
-              <span className="font-medium text-navy">{item.label}</span>
+              <span
+                aria-current="page"
+                className={`truncate font-semibold ${onDark ? "text-white" : "text-navy"}`}
+              >
+                {item.label}
+              </span>
             ) : (
-              <Link href={item.href} className="hover:text-orange-dark">
+              <Link href={item.href} className={onDark ? "hover:text-sun" : "hover:text-cobalt"}>
                 {item.label}
               </Link>
             )}

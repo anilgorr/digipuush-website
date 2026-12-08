@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ComparisonTable } from "@/components/ComparisonTable";
 import { FAQSection } from "@/components/FAQSection";
 import { AuthorBox } from "@/components/AuthorBox";
@@ -11,6 +10,8 @@ import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/lib/site";
 import { withSocial } from "@/lib/metadata";
+import { PageHero } from "@/components/PageHero";
+import { ArticleShell } from "@/components/ArticleShell";
 
 const LAST_UPDATED = "2026-11-09";
 
@@ -85,25 +86,27 @@ export default function AeoVsSeoPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "AEO vs SEO", href: "/aeo-vs-seo" }]} />
-      <article className="mx-auto max-w-3xl px-6 py-16">
-        <LastUpdated date={LAST_UPDATED} />
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-          AEO vs SEO: what&apos;s the difference, and which do you need?
-        </h1>
-        <p className="mt-6 text-[17px] leading-relaxed text-slate">
+      <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "AEO vs SEO", href: "/aeo-vs-seo" }]}
+        meta={<LastUpdated date={LAST_UPDATED} onDark />}
+        title={<>AEO vs SEO: what&apos;s the difference, and which do you need?</>}
+        wide
+      >
+        <p>
           SEO optimizes your pages to rank in the list of search results; AEO optimizes your
           content to be quoted directly, with attribution, inside an AI-generated answer from
           ChatGPT, Perplexity, Gemini, or Google AI Overviews. SEO earns you a position. AEO earns
           you a citation. Most businesses in 2026 need both, run as one strategy — and the
           comparison below shows exactly where the two overlap and where they diverge.
         </p>
+      </PageHero>
+      <ArticleShell>
 
-        <div className="mt-10">
+        <div data-motion-section>
           <ComparisonTable leftLabel="Traditional SEO" rightLabel="AEO" rows={rows} />
         </div>
 
-        <div className="prose-digipuush mt-10">
+        <div className="prose-digipuush mt-12">
           <h2>What is SEO?</h2>
           <p>
             Search Engine Optimization is the long-established practice of making your website
@@ -200,7 +203,7 @@ export default function AeoVsSeoPage() {
         <div className="mt-16">
           <AuthorBox />
         </div>
-      </article>
+      </ArticleShell>
       <PlatformCloud />
       <TestimonialsSection />
       <CTABanner />

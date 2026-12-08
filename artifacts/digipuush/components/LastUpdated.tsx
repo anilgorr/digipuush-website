@@ -7,9 +7,14 @@ function formatDate(dateStr: string) {
   });
 }
 
-export function LastUpdated({ date }: { date: string }) {
+export function LastUpdated({ date, onDark = false }: { date: string; onDark?: boolean }) {
   return (
-    <p className="inline-flex items-center gap-2 rounded-full border border-line bg-mist px-3 py-1 text-xs font-medium text-slate">
+    <p
+      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+        onDark ? "bg-white/15 text-white" : "bg-sky text-cobalt"
+      }`}
+    >
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-sun" />
       Last updated: <time dateTime={date}>{formatDate(date)}</time>
     </p>
   );

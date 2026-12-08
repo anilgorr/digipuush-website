@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { PricingTable } from "@/components/PricingTable";
 import { FAQSection } from "@/components/FAQSection";
 import { LeadForm } from "@/components/LeadForm";
@@ -8,6 +7,7 @@ import { CTABanner } from "@/components/CTABanner";
 import { JsonLd } from "@/components/JsonLd";
 import { siteConfig } from "@/lib/site";
 import { withSocial } from "@/lib/metadata";
+import { PageHero } from "@/components/PageHero";
 
 export const metadata: Metadata = withSocial({
   title: "AEO, GEO & SEO Pricing India",
@@ -78,32 +78,27 @@ export default function PricingPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Pricing", href: "/pricing" }]} />
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <p className="text-sm font-semibold uppercase tracking-wide text-orange-dark">Pricing</p>
-        <h1 className="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-          Simple, transparent monthly packages
-        </h1>
-        <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate">
+      <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Pricing", href: "/pricing" }]}
+        eyebrow="Pricing"
+        title="Simple, transparent monthly packages"
+      >
+        <p>
           No hidden fees, no long lock-ins. Choose the package that matches whether you need
           AI visibility alone, or AI visibility combined with full technical SEO.
         </p>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-slate">
+        <p className="text-base">
           Want to see how these compare with the wider market? Read our{" "}
-          <Link href="/blog/aeo-services-cost-india" className="font-semibold text-orange-dark hover:underline">
-            AEO services cost guide
-          </Link>{" "}
-          for typical Indian agency pricing tiers, or our guide to{" "}
-          <Link href="/blog/best-aeo-agencies-india" className="font-semibold text-orange-dark hover:underline">
-            choosing an AEO agency
-          </Link>{" "}
-          for the questions to ask before you sign with anyone — including us.
+          <Link href="/blog/aeo-services-cost-india">AEO services cost guide</Link> for typical
+          Indian agency pricing tiers, or our guide to{" "}
+          <Link href="/blog/best-aeo-agencies-india">choosing an AEO agency</Link> for the
+          questions to ask before you sign with anyone — including us.
         </p>
-        <div className="mt-10">
-          <PricingTable />
-        </div>
+      </PageHero>
+      <section className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
+        <PricingTable />
       </section>
-      <section className="mx-auto max-w-3xl px-6 pb-20">
+      <section className="mx-auto max-w-3xl px-6 pb-20 sm:pb-28">
         <FAQSection faqs={faqs} />
       </section>
       <LeadForm source="Pricing page" />

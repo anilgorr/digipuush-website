@@ -8,7 +8,7 @@ export function StatsSection({ className = "" }: { className?: string }) {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {statCounters.map((s) => (
             <div key={s.label} className="text-center sm:text-left">
-              <div className="text-4xl font-extrabold tracking-tight text-navy">
+              <div className="font-display text-5xl font-extrabold tracking-[-0.04em] text-cobalt">
                 <NumberTicker value={s.value} prefix={s.prefix} suffix={s.suffix} />
               </div>
               <p className="mt-2 text-sm leading-relaxed text-slate">{s.label}</p>
